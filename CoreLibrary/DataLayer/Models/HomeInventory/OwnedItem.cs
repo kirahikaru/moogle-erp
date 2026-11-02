@@ -93,7 +93,7 @@ public class OwnedItem : AuditObject
 	public string? MfgCountryCode { get; set; }
 
 	[MaxLength(255)]
-	public string? ImagePath { get; set; }
+	public string? ThumbImgPath { get; set; }
 
 	[MaxLength(255)]
 	public string? RefLink { get; set; }

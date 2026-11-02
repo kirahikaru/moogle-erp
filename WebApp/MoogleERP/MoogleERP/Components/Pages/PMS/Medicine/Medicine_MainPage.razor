@@ -7,21 +7,25 @@
 			<MudText Typo="Typo.h4" Color="@Color.Primary">@HeaderTitle</MudText>
 		</MudStack>
 		<MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
-				   StartIcon="fa-regular fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
+				   StartIcon="fa-light fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
 			Add New
 		</MudButton>
 	</MudStack>
 </MudPaper>
 <MudPaper Class="moog-mudpaper-main-pg-content mt-5 overflow-y-auto" Elevation="0" Height="100%" Style="display: flex; flex-direction:column">
 	<MudStack Class="ma-4" Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" StretchItems="StretchItems.None">
-		<MudTextField Clearable="true" Immediate="true" ReadOnly="false" Required="false" ShrinkLabel="true" Variant="Variant.Text"
-					  Class="moog-mudform-input"
-					  AdornmentIcon="fa-duotone fa-regular fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
-					  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-					  Placeholder="Search text here..."
-					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
-		<MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
-				   StartIcon="fa-regular fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
+        <MudTextField Clearable="true" Immediate="true" ReadOnly="false" Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                      Class="moog-mudform-input"
+                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                      AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
+                      Placeholder="Search text here..."
+                      @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
+        <MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
+                   StartIcon="fa-light fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
+		<MudSwitchM3 ReadOnly=false Class="moog-mud-switch ml-2" Color="Color.Default"
+					 ThumbIcon="material-symbols-rounded/check" ThumbOffIcon="material-symbols-rounded/close" Size="Size.Small"
+					 Label=@(_showThumbnail ? "Thumbnail" : "No Thumbnail")
+					 @bind-Value="_showThumbnail" Style=@(_showThumbnail ? "color:#00C853; font-weight:600" : "color:#B0BEC5") />
 	</MudStack>
 	<MudDataGrid Bordered="false" Dense="true" FixedHeader="true" Hover="true" Loading=@IsSearching MultiSelection="false" Square="true" Striped="true"
 				 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="@(_showThumbnail ? 30 : 50)" SortMode="SortMode.Multiple"
@@ -30,16 +34,13 @@
 				 @ref="MainDataGrid" ServerData="ServerDataFunc"
 				 T="Medicine" >
 		<Columns>
-			@if (_showThumbnail)
-			{
-				<TemplateColumn Title="Logo" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
-								CellStyle="padding:2px !important; padding-inline-start:0px; padding-inline-end:0px"
-								Context="rowData">
-					<CellTemplate>
-						<MudImage Src=@(!string.IsNullOrEmpty(rowData.Item.PackageImagePath) ? rowData.Item.PackageImagePath : "image/img_not_found.png") Elevation="0" Height="100" Width="100" FallbackSrc="image/img_not_found.png" />
-					</CellTemplate>
-				</TemplateColumn>
-			}
+			<TemplateColumn Title="Logo" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" Hidden="!_showThumbnail"
+							CellStyle="padding:2px !important; padding-inline-start:0px; padding-inline-end:0px"
+							Context="rowData">
+				<CellTemplate>
+					<MudImage Src=@(!string.IsNullOrEmpty(rowData.Item.PackageImagePath) ? rowData.Item.PackageImagePath : "image/img_not_found.png") Elevation="0" Height="100" Width="100" FallbackSrc="image/img_not_found.png" />
+				</CellTemplate>
+			</TemplateColumn>
 			@* <PropertyColumn Property="x => x.ObjectName" Title="Name" HeaderClass="moog-muddatagrid-hdr moog-main-pg"  CellClass="moog-muddatagrid-cell" /> *@
             <TemplateColumn Title="Name" Editable="false" Filterable="false" Sortable="false" StickyLeft="true" Resizable="true"
                             HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" 

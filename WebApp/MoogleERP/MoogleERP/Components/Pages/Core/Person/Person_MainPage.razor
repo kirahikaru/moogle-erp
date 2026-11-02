@@ -18,12 +18,16 @@
 	<MudStack Class="ma-4" Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" StretchItems="StretchItems.None">
 		<MudTextField Clearable="true" Immediate="true" ReadOnly="false" Required="false" ShrinkLabel="true" Variant="Variant.Text"
 					  Class="moog-mudform-input"
-					  AdornmentIcon="material-symbols-rounded/search" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+					  AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  Placeholder="Search text here..."
 					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
 		<MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
-				   StartIcon="material-symbols-rounded/search" OnClick="OnSearchClicked">Search</MudButton>
+				   StartIcon="fa-light fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
+		<MudSwitchM3 ReadOnly=false Class="moog-mud-switch ml-2" Color="Color.Default"
+					 ThumbIcon="material-symbols-rounded/check" ThumbOffIcon="material-symbols-rounded/close" Size="Size.Small"
+					 Label=@(_showProfilePhoto ? "Profile Photo" : "No Profile Photo")
+					 @bind-Value="_showProfilePhoto" Style=@(_showProfilePhoto ? "color:#00C853; font-weight:600" : "color:#B0BEC5") />
 	</MudStack>
 	<MudDataGrid Bordered="false" Dense="true" FixedHeader="true" Hover="true" Loading=@IsSearching MultiSelection="false" Square="true" Striped="true"
 				 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="50" SortMode="SortMode.Multiple"
@@ -32,6 +36,13 @@
 				 @ref="MainDataGrid" ServerData="ServerDataFunc"
 				 T="Person">
 		<Columns>
+			<TemplateColumn Title="Logo" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
+							CellStyle="padding:2px !important; padding-inline-start:0px; padding-inline-end:0px" Hidden="!_showProfilePhoto"
+							Context="rowData">
+				<CellTemplate>
+					<MudImage Src=@(!string.IsNullOrEmpty(rowData.Item.ProfilePhotoImagePath) ? rowData.Item.ProfilePhotoImagePath : "image/img_not_found.png") Elevation="0" Height="100" Width="100" FallbackSrc="image/img_not_found.png" />
+				</CellTemplate>
+			</TemplateColumn>
 			<PropertyColumn Title="Full Name" Property="x => x.ObjectName"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
 							CellStyle="font-weight:500; color:var(--ssv-pharma-blue)"/>
@@ -95,7 +106,7 @@
 
 @code {
 	#region UI VARIABLES
-
+	bool _showProfilePhoto = true;
 	Dictionary<string, string> _statesCssClasses = new() {
 		{ ObjectStates.NEW, "status-chip-pink-light" },
 		{ ObjectStates.BNIB, "status-chip-pink-light" },

@@ -947,7 +947,8 @@
                 > input.mud-input-root, > textarea.mud-input-root, > div.mud-input-root {
                     font-family: "Google Sans", sans-serif;
                     font-optical-sizing: auto;
-                    font-weight: 600;
+                    font-size: 1rem;
+                    font-weight: 400;
                     font-style: normal;
                     font-variation-settings:
                         "GRAD" 0;
@@ -1419,15 +1420,20 @@
 
 .moog-mudbutton {
     border-radius: 1.5rem;
+    &.mud-button-filled-size-small {
+        padding: 2px 14px;
+    }
     > .mud-button-label {
         font-weight: 400;
         text-transform: none;
+
         > .mud-button-icon-start {
-            &.mud-button-icon-size-small {
-                >*:first-child {
-                    font-size: 16px;
-                }
-                
+            > .mud-icon-size-small {
+                font-size:14px;
+                line-height: 16px;
+            }
+
+            &.mud-button-icon-size-small {    
                 margin-inline-end: 6px;
 
                 & .material-symbols-rounded {

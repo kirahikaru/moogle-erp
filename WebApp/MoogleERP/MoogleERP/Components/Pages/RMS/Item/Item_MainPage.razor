@@ -24,28 +24,43 @@
 					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
 		<MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
 				   StartIcon="material-symbols-rounded/search" OnClick="OnSearchClicked">Search</MudButton>
+		<MudSwitchM3 ReadOnly=false Class="moog-mud-switch ml-2" Color="Color.Default"
+					 ThumbIcon="material-symbols-rounded/check" ThumbOffIcon="material-symbols-rounded/close" Size="Size.Small"
+					 Label=@(_showThumbnail ? "Thumbnail" : "No Thumbnail") 
+					 @bind-Value="_showThumbnail" Style=@(_showThumbnail ? "color:#00C853; font-weight:600" : "color:#B0BEC5") />
 	</MudStack>
 	<MudDataGrid Bordered="false" Dense="true" FixedHeader="true" Hover="true" Loading=@IsSearching MultiSelection="false" Square="true" Striped="true" 
-				 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="50" SortMode="SortMode.Multiple"
+				 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="@(_showThumbnail ? 30 : 50)" SortMode="SortMode.Multiple"
 				 Class="moog-muddatagrid moog-main-pg" Height="calc(100% - 38px)"
 				 @bind-SelectedItem=SelectedObject SelectOnRowClick="true" RowClassFunc="SelectedRowClassFunc" RowClass="moog-muddatagrid-row"
 				 @ref="MainDataGrid" ServerData="ServerDataFunc" T="Item">
 		<Columns>
+			<TemplateColumn Title="Logo" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
+							CellStyle="padding:2px !important; padding-inline-start:0px; padding-inline-end:0px" Hidden="!_showThumbnail"
+							Context="rowData">
+				<CellTemplate>
+					<MudImage Src=@(!string.IsNullOrEmpty(rowData.Item.ThumbImgPath) ? rowData.Item.ThumbImgPath : "image/img_not_found.png") Elevation="0" Height="100" Width="100" FallbackSrc="image/img_not_found.png" />
+				</CellTemplate>
+			</TemplateColumn>
 			<PropertyColumn Title="Name" Property="x => x.ObjectName" Editable="false" Filterable="false" Resizable="true" Sortable="false"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" />
 			<PropertyColumn Title="Name (Khmer)" Property="x => x.ObjectNameKh" Editable="false" Filterable="false" Resizable="true" Sortable="false"
-							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell hanuman-regular" />
+							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell hanuman-regular"
+							HeaderStyle="white-space:nowrap"  />
 			<PropertyColumn Title="Barcode" Property="x => x.Barcode" Editable="false" Filterable="false" Resizable="true" Sortable="false"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell moog-font-mono" />
-			<TemplateColumn Title="Category" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" Context="rowData">
-				<CellTemplate>
-					<span>@(rowData.Item.Category != null ? rowData.Item.Category.ObjectName : "-")</span>
-				</CellTemplate>
-			</TemplateColumn>
+            <TemplateColumn Title="Category" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
+							HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap"
+                            Context="rowData">
+                <CellTemplate>
+                    <span>@(rowData.Item.Category != null ? rowData.Item.Category.ObjectName : "-")</span>
+                </CellTemplate>
+            </TemplateColumn>
 			<PropertyColumn Title="Brand" Property="x => x.Brand" Editable="false" Filterable="false" Resizable="true" Sortable="false"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" />
 			<PropertyColumn Title="Model" Property="x => x.Model" Editable="false" Filterable="false" Resizable="true" Sortable="false"
-							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" />
+							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
+							CellStyle="white-space:nowrap" />
 			<TemplateColumn Title="Made In" Editable="false" Filterable="false" Resizable="true" Sortable="false"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" 
 							Context="rowData">
@@ -60,7 +75,8 @@
 				</CellTemplate>
 			</TemplateColumn>
 			<PropertyColumn Title="RMP" Property="x => x.RetailUnitPriceText" Editable="false" Filterable="false" Resizable="true" Sortable="false"
-                            HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" CellStyle="text-align:right" />
+                            HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" 
+							HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap; text-align:right" />
 			<PropertyColumn Title="WSP" Property="x => x.WholeSaleUnitPriceText" Editable="false" Filterable="false" Resizable="true" Sortable="false"
                             HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" CellStyle="text-align:right" />
 			<PropertyColumn Title="ID" Property="x => x.ObjectCode" Sortable="false" Filterable="true"
@@ -94,7 +110,7 @@
 
 @code {
 	#region UI VARIABLES
-
+    bool _showThumbnail = true;
 	#endregion
 
 	#region PAGE LIFECYCLE FUNCTIONS

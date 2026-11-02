@@ -518,6 +518,11 @@
     IEnumerable<DropdownSelectItem> _quantityUomList = [];
     IEnumerable<UnitOfMeasure> _qtyUomList = [];
 
+    IEnumerable<string> _laboratoryList = [];
+    IEnumerable<string> _manufacturerList = [];
+    IEnumerable<string> _localDistributorList = [];
+    IEnumerable<string> _importCompanyList = [];
+
     MedicineComposition? _tempItemToAdd;
     bool _canEditMedComp = true;
     bool _isEditingMedComp = false;
@@ -563,7 +568,7 @@
         if (CurrentObject != null && CurrentObject.Id > 0)
             _images = await Uow.AttachedImages.GetByLinkedObjectAsync(CurrentObject.Id, CurrentObject.GetType().Name);
 
-        // await PopulatedUIControls();
+        await PopulatedUIControls();
     }
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
@@ -572,8 +577,6 @@
         {
             if (_mtfObjName != null && !IsViewMode)
                 await _mtfObjName!.FocusAsync();
-
-            await PopulatedUIControls();
         }
     }
     #endregion
@@ -890,6 +893,8 @@
             if (!string.IsNullOrEmpty(medComp.UnitCode))
                 medComp.DdlItemUnit = _quantityUomList.SingleOrDefault<DropdownSelectItem>(x => x.Key == medComp.UnitCode);
         }
+
+        StateHasChanged();
     }
     #endregion
 }

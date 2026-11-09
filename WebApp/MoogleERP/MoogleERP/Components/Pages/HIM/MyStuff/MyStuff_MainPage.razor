@@ -9,7 +9,7 @@
 		</MudStack>
         
 		<MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
-				   StartIcon="far fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
+				   StartIcon="fa-light fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
 			Add New
 		</MudButton>
     </MudStack>
@@ -70,7 +70,7 @@
                     <span>@(rowData.Item.Category != null ? rowData.Item.Category.ObjectName : "-")</span>
                 </CellTemplate>
             </TemplateColumn>
-            <PropertyColumn Title="Brand" Property="x => x.Brand"
+            <PropertyColumn Title="Brand" Property="x => x.Brand" 
                             HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
 							CellStyle="white-space:nowrap" />
             <PropertyColumn Title="Model" Property="x => x.ModelNo"

@@ -8,8 +8,8 @@
 			<MudText Typo="Typo.h4" Color="@Color.Primary">@HeaderTitle</MudText>
 		</MudStack>
 
-		<MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
-				   StartIcon="far fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
+		<MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
+				   StartIcon="fa-light fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
 			Add New
 		</MudButton>
 	</MudStack>
@@ -18,12 +18,12 @@
 	<MudStack Class="ma-4" Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" StretchItems="StretchItems.None">
 		<MudTextField Clearable="true" Immediate="true" ReadOnly="false" Required="false" ShrinkLabel="true" Variant="Variant.Text"
 					  Class="moog-mudform-input"
-					  AdornmentIcon="material-symbols-rounded/search" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+					  AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  Placeholder="Search text here..."
 					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
-		<MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
-				   StartIcon="material-symbols-rounded/search" OnClick="OnSearchClicked">Search</MudButton>
+		<MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
+				   StartIcon="fa-light fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
 	</MudStack>
 	<MudDataGrid Bordered="false" Dense="true" FixedHeader="true" Hover="true" Loading=@IsSearching MultiSelection="false" Square="true" Striped="true"
 				 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="50" SortMode="SortMode.Multiple"

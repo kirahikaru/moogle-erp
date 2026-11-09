@@ -1,6 +1,7 @@
 ﻿using DataLayer.AuxComponents.DataAnnotations;
 using DataLayer.GlobalConstant;
 using Dapper.Contrib.Extensions;
+using System.Configuration;
 namespace DataLayer.Models.FIN;
 
 [Table("[fin].[Currency]")]
@@ -41,7 +42,7 @@ public class Currency : AuditObject
     [StringUnicode(true)]
     public string? Symbol { get; set; }
     public string? CountryCode { get; set; }
-
+	[RegexStringValidator("^(?:[125]0*|0\\.0*[125])$")]
 	public decimal? LowestDenominator { get; set; }
 	#endregion
 

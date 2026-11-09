@@ -33,23 +33,23 @@
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Spacing="2">
                     @if (IsViewMode)
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-regular fa-xmark">
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-xmark">
                             Close
                         </MudButton>
                     }
                     else
                     {
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-regular fa-floppy-disk-circle-arrow-right">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-light fa-floppy-disk-circle-arrow-right">
                             Save
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-regular fa-floppy-disk">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-light fa-floppy-disk">
                             Save & Close
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" 
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-regular fa-circle-xmark">
+                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" 
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-circle-xmark">
                             Cancel
                         </MudButton>
                     }
@@ -70,7 +70,7 @@
                             </MudItem>
                             <MudItem xs="4">
                                 <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                              Class="moog-mudform-input"
+                                              Class="moog-mudform-input moog-lang-kh"
                                               ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                               Label="Name (Kh)" Placeholder="ឈ្មោះខ្មែរ"
                                               @bind-Value="CurrentObject!.ObjectNameKh" For="@(() => CurrentObject!.ObjectNameKh)"  />
@@ -425,7 +425,7 @@
                                                     <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                      Class="moog-mudform-input-square"
                                                                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                                     Placeholder="Qty" Format="#,##0.##" Step="0.1"
+                                                                     Placeholder="Value" Format="#,##0.##" Step="0.1"
                                                                      T="double?" @bind-Value="item.Item.SpecValue" For="(() => item.Item.SpecValue)"
                                                                      Style="text-align:right" />
                                                 </EditTemplate>
@@ -443,30 +443,34 @@
                                             </PropertyColumn>
                                             <TemplateColumn Title="Action" Hidden=@IsViewMode Sortable="false" StickyRight="true"
                                                             HeaderClass="moog-muddatagrid-hdr moog-cruc-pg" CellClass="moog-muddatagrid-cell inline-editing"
-                                                            HeaderStyle="max-width: 110px; width:300px"
+                                                            HeaderStyle="white-space:nowrap"
                                                             CellStyle="padding-inline-end:4px; padding-inline-start:4px; padding-top: 2px !important; padding-bottom: 2px !important"
                                                             Context="item">
                                                 <CellTemplate>
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-up"
-                                                                   OnClick="@(() => MoveItemSpecUp(item.Item))" />
-                                                    <MudIconButton Color="Color.Primary" Size="@Size.Small" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-down"
-                                                                   OnClick="@(() => MoveItemSpecDown(item.Item))" />
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-duotone fa-light fa-trash-xmark"
-                                                                   OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="0">
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-up"
+                                                                       OnClick="@(() => MoveItemSpecUp(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-down"
+                                                                       OnClick="@(() => MoveItemSpecDown(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-trash-xmark"
+                                                                       OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    </MudStack>
                                                 </CellTemplate>
                                                 <EditTemplate>
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-up"
-                                                                   OnClick="@(() => MoveItemSpecUp(item.Item))" />
-                                                    <MudIconButton Color="Color.Primary" Size="@Size.Small" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-down"
-                                                                   OnClick="@(() => MoveItemSpecDown(item.Item))" />
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-duotone fa-light fa-trash-xmark"
-                                                                   OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="0">
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-up"
+                                                                       OnClick="@(() => MoveItemSpecUp(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-down"
+                                                                       OnClick="@(() => MoveItemSpecDown(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-trash-xmark"
+                                                                       OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    </MudStack>
                                                 </EditTemplate>
                                             </TemplateColumn>
                                         </Columns>
@@ -808,6 +812,16 @@
                                                   Placeholder="Thumbnail File Path"
                                                   @bind-Value="CurrentObject!.ThumbImgPath" For="@(() => CurrentObject!.ThumbImgPath)" />
                                 </MudItem>
+                                <MudItem xs="12" Class="mt-2">
+                                    <MudStack Row=true Spacing="1" Justify="Justify.FlexStart" AlignItems="AlignItems.Center" StretchItems="StretchItems.None">
+                                        <MudText Typo="Typo.body1" Color="Color.Primary">
+                                            @(CurrentObject!.ImageFileName)
+                                        </MudText>
+                                        <MudTooltip Text="Copy Filename">
+                                            <MudIconButton Icon="fa-duotone fa-light fa-copy" Size="Size.Small" Color="Color.Primary" aria-label="copy" OnClick="CopyImageFileName" />
+                                        </MudTooltip>
+                                    </MudStack>
+                                </MudItem>
                             </MudGrid>
                         </MudPaper>
                     </MudStack>
@@ -830,7 +844,7 @@
             </MudTabPanel>
             <MudTabPanel Icon="fa-duotone fa-circle-info" Text="Other Info" Class="moog-mudtabpanel" PanelClass="moog-mudtabpanel-panel">
                 <MudPaper Elevation="0" Square="true" Height="100%" Class="moog-mudpaper-cruc-pg-tab-content">
-                    <MudGrid Spacing="3" Class="pa-3">
+                    <MudGrid Spacing="3">
                         <MudItem xs="12" Style="padding:4px 12px; background-color:var(--ssv-pharma-blue-100)">
                             <MudText Typo="Typo.h1" Style="font-size:18px; font-weight:700; color:var(--ssv-pharma-blue)">Supplier</MudText>
                         </MudItem>
@@ -1674,6 +1688,20 @@
 
         if (!string.IsNullOrEmpty(CurrentObject!.MfgCountryCode))
             _selectedCountry = _countryList.SingleOrDefault(x => x.ObjectCode == CurrentObject!.MfgCountryCode);
+    }
+
+    private async Task CopyImageFileName()
+    {
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", CurrentObject!.ImageFileName);
+            Snackbar.Add("File name copied", Severity.Info);
+        }
+        catch (Exception ex)
+        {
+            await JsRuntime.InvokeVoidAsync("console.error", ex.GetFullMessage());
+            Snackbar.Add("Error encountered", Severity.Error);
+        }
     }
     #endregion
 }

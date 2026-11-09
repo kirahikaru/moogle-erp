@@ -48,14 +48,31 @@ public class Bank : AuditObject
 
     public string? AddressText { get; set; }
     public string? AddressTextKh { get; set; }
-    #endregion
+	public string? LogoImagePath { get; set; }
+	public string? Website { get; set; }
+	public string? FacebookPageUrl { get; set; }
+	public string? YoutubePage { get; set; }
+	public string? LinkedInUrl { get; set; }
+	public string? InstagramPage { get; set; }
+	public string? TelegramPage { get; set; }
+	public string? TikTokPage { get; set; }
+	public DateTime? StartDate { get; set; }
+	public DateTime? EndDate { get; set; }
+	public bool IsEnabled { get; set; }
 
-    #region *** DYNAMIC PROPERTIES ***
-    [Computed, Write(false), ReadOnly(true)]
+	#endregion
+
+	#region *** DYNAMIC PROPERTIES ***
+	[Computed, Write(false), ReadOnly(true)]
     public string? BankTypeText => BankTypes.GetDisplayText(BankType);
-    #endregion
+	#endregion
 
-    #region *** LINKED OBJECT ***
+	#region *** LINKED OBJECT ***
 
-    #endregion
+	#endregion
+
+	public Bank()
+	{
+		IsEnabled = true;
+	}
 }

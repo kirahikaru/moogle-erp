@@ -9,12 +9,12 @@
 			<MudText Typo="Typo.h4" Color="@Color.Primary">@HeaderTitle</MudText>
 		</MudStack>
 		<MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Spacing="2">
-			<MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
+			<MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
 					   StartIcon="far fa-comment-plus" OnClick="@(args => QuickCRUC(CRUDCModes.CREATE))">
 				Quick Add
 			</MudButton>
-			<MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
-					   StartIcon="far fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
+			<MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
+					   StartIcon="fa-light fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
 				Add New
 			</MudButton>
 		</MudStack>
@@ -24,12 +24,16 @@
 	<MudStack Class="ma-4" Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" StretchItems="StretchItems.None">
 		<MudTextField Clearable="true" Immediate="true" ReadOnly="false" Required="false" ShrinkLabel="true" Variant="Variant.Text"
 					  Class="moog-mudform-input"
-					  AdornmentIcon="material-symbols-rounded/search" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+					  AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  Placeholder="Search text here..."
 					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
-		<MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
-				   StartIcon="far fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
+		<MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
+				   StartIcon="fa-light fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
+		<MudSwitchM3 ReadOnly=false Class="moog-mud-switch ml-2" Color="Color.Default"
+					 ThumbIcon="material-symbols-rounded/check" ThumbOffIcon="material-symbols-rounded/close" Size="Size.Small"
+					 Label=@(_showLogo ? "Show Logo" : "Don't Show Logo'")
+					 @bind-Value="_showLogo" Style=@(_showLogo ? "color:#00C853; font-weight:600" : "color:#B0BEC5") />
 	</MudStack>
 	<MudDataGrid Bordered="false" Dense="true" FixedHeader="true" Hover="true" Loading=@IsSearching MultiSelection="false" Square="true" Striped="true"
 				 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="50" SortMode="SortMode.Multiple"
@@ -38,7 +42,13 @@
 				 @ref="MainDataGrid" ServerData="ServerDataFunc"
 				 T="Bank">
 		<Columns>
-			
+			<TemplateColumn Title="Logo" HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
+							CellStyle="padding:2px !important; padding-inline-start:0px; padding-inline-end:0px" Hidden="!_showLogo"
+							Context="rowData">
+				<CellTemplate>
+					<MudImage Src=@(!string.IsNullOrEmpty(rowData.Item.LogoImagePath) ? rowData.Item.LogoImagePath : "image/img_not_found.png") Elevation="0" Height="100" Width="100" FallbackSrc="image/img_not_found.png" />
+				</CellTemplate>
+			</TemplateColumn>
 			<PropertyColumn Title="Name" Property="x => x.ObjectName"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
 							CellStyle="font-weight:500; color:var(--ssv-pharma-blue)" />
@@ -48,36 +58,114 @@
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" />
 			<PropertyColumn Title="Type" Property="x => x.BankTypeText"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" />
+            <TemplateColumn Title="Online Presence"
+                            HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
+							Context="rowData">
+                <CellTemplate>
+                    <MudStack Row="true" Spacing="1" AlignItems="AlignItems.Center" Justify="Justify.FlexStart">
+						@if (!string.IsNullOrEmpty(rowData.Item.Website))
+						{
+							<MudLink Href="@rowData.Item.Website" Target="_blank">
+								<MudIcon Icon="fa-duotone fa-light fa-globe-www" Size="Size.Small" Color="Color.Primary" />
+							</MudLink>
+						}
+                        else
+						{
+							<MudIcon Icon="fa-brands fa-facebook" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+						@if (!string.IsNullOrEmpty(rowData.Item.FacebookPageUrl))
+						{
+							<MudLink Href="@rowData.Item.FacebookPageUrl" Target="_blank">
+								<MudIcon Icon="fa-brands fa-facebook" Size="Size.Small" Color="Color.Primary" Style="color:#0866FF !important" />
+							</MudLink>
+						}
+						else
+						{
+							<MudIcon Icon="fa-brands fa-facebook" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+						@if (!string.IsNullOrEmpty(rowData.Item.YoutubePage))
+						{
+							<MudLink Href="@rowData.Item.YoutubePage" Target="_blank">
+								<MudIcon Icon="fa-brands fa-youtube" Size="Size.Small" Color="Color.Primary" Style="color:#FF0033 !important" />
+							</MudLink>
+						}
+						else
+						{
+							<MudIcon Icon="fa-brands fa-youtube" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+						@if (!string.IsNullOrEmpty(rowData.Item.LinkedInUrl))
+						{
+							<MudLink Href="@rowData.Item.LinkedInUrl" Target="_blank">
+								<MudIcon Icon="fa-brands fa-linkedin" Size="Size.Small" Color="Color.Primary" Style="color:#0A66C2 !important" />
+							</MudLink>
+						}
+						else
+						{
+							<MudIcon Icon="fa-brands fa-linkedin" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+						@if (!string.IsNullOrEmpty(rowData.Item.InstagramPage))
+						{
+							<MudLink Href="@rowData.Item.InstagramPage" Target="_blank">
+								<MudIcon Icon="fa-brands fa-instagram" Size="Size.Small" Color="Color.Primary" Style="color:#E8336A !important" />
+							</MudLink>
+						}
+						else
+						{
+							<MudIcon Icon="fa-brands fa-instagram" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+						@if (!string.IsNullOrEmpty(rowData.Item.InstagramPage))
+						{
+							<MudLink Href="@rowData.Item.TikTokPage" Target="_blank">
+								<MudIcon Icon="fa-brands fa-tiktok" Size="Size.Small" Color="Color.Primary" Style="color:#000000 !important" />
+							</MudLink>
+						}
+						else
+						{
+							<MudIcon Icon="fa-brands fa-tiktok" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+						@if (!string.IsNullOrEmpty(rowData.Item.TelegramPage))
+						{
+							<MudLink Href="@rowData.Item.TelegramPage" Target="_blank">
+								<MudIcon Icon="fa-brands fa-telegram" Size="Size.Small" Color="Color.Primary" Style="color:#24A1DE !important" />
+							</MudLink>
+						}
+						else
+						{
+							<MudIcon Icon="fa-brands fa-telegram" Size="Size.Small" Color="Color.Primary" Style="color:var(--tw-gray-300) !important; cursor:not-allowed" />
+						}
+                    </MudStack>
+                </CellTemplate>
+            </TemplateColumn>
 			<PropertyColumn Title="ID" Property="x => x.ObjectCode"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell" />
 			<TemplateColumn Title="Action" Sortable="false" Filterable="false" StickyRight="true"
 							HeaderClass="moog-muddatagrid-hdr moog-main-pg" CellClass="moog-muddatagrid-cell"
 							HeaderStyle="width:300px; max-width:120px" CellStyle="padding: 0px 10px !important;">
 				<CellTemplate>
-					<MudStack Row="true" Spacing="0">
+					<MudStack Row="true" Spacing="0" AlignItems="AlignItems.Center" Justify="Justify.FlexStart">
 						@if (EnbleQuickCRUC)
 						{
 							<MudIconButton Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-muddatagrid-icon-btn"
-										   Icon="far fa-comment-pen"
+										   Icon="fa-duotone fa-light fa-edit"
 										   OnClick="@(args => QuickCRUC(CRUDCModes.UPDATE, context.Item.Id))" />
 							<MudIconButton Size="Size.Small" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
-										   Icon="far fa-clone"
+										   Icon="fa-duotone fa-light fa-clone-plus"
 										   OnClick="@(args => QuickCRUC(CRUDCModes.CLONE, context.Item.Id))" />
 							<MudIconButton Size="Size.Small" Color="Color.Success" Class="moog-muddatagrid-icon-btn"
-										   Icon="far fa-eyes"
+										   Icon="fa-duotone fa-light fa-eye"
 										   OnClick="@(args => QuickCRUC(CRUDCModes.READ, context.Item.Id))" />
 						}
 						else 
 						{
 							<MudIconButton Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-muddatagrid-icon-btn"
-										   Icon="fa-duotone fa-light fa-edit"
-										   OnClick="@(args => PerformCRUC(CRUDCModes.UPDATE, context.Item.Id))" />
+											Icon="fa-duotone fa-light fa-edit"
+											OnClick="@(args => PerformCRUC(CRUDCModes.UPDATE, context.Item.Id))" />
 							<MudIconButton Size="Size.Small" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
-										   Icon="fa-duotone fa-light fa-clone-plus"
-										   OnClick="@(args => PerformCRUC(CRUDCModes.CLONE, context.Item.Id))" />
+											Icon="fa-duotone fa-light fa-clone-plus"
+											OnClick="@(args => PerformCRUC(CRUDCModes.CLONE, context.Item.Id))" />
 							<MudIconButton Size="Size.Small" Color="Color.Success" Class="moog-muddatagrid-icon-btn"
-										   Icon="fa-duotone fa-light fa-eye"
-										   OnClick="@(args => PerformCRUC(CRUDCModes.READ, context.Item.Id))" />
+											Icon="fa-duotone fa-light fa-eye"
+											OnClick="@(args => PerformCRUC(CRUDCModes.READ, context.Item.Id))" />
 						}
 						<MudIconButton Size="Size.Small" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
 									   Icon="fa-duotone fa-light fa-trash-xmark"
@@ -94,6 +182,7 @@
 
 @code {
 	#region UI VARIABLES
+	bool _showLogo = true;
 	#endregion
 
 	#region PAGE LIFECYCLE FUNCTIONS
@@ -109,7 +198,7 @@
 		if (IsInitDone)
 			return;
 
-		EnbleQuickCRUC = true;
+		EnbleQuickCRUC = false;
 
         await Task.CompletedTask;
     }

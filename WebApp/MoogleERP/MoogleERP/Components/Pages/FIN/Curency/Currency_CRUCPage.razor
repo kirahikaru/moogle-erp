@@ -5,101 +5,125 @@
 
 @if (CurrentObject != null && CurrentEditContext != null)
 {
-    <EditForm EditContext="CurrentEditContext" OnValidSubmit="SaveDummy" OnInvalidSubmit="SaveDummy" >
+    <EditForm EditContext="CurrentEditContext" OnValidSubmit="SaveDummy" OnInvalidSubmit="SaveDummy" style="min-height:0; height:stretch; display:flex; flex-direction:column;">
         <DataAnnotationsValidator />
-        <MudPaper Class="moog-pg-banner mt-3 px-4 py-3" Elevation="1">
+        <MudPaper Class="moog-pg-banner" Elevation="0">
             <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween">
-                <MudStack Row="true" AlignItems="AlignItems.Start" Justify="Justify.FlexStart" Spacing="0">
-                    <MudText Typo="Typo.h1" Color="@Color.Primary" Style="font-weight:800; font-size:20pt;">@HeaderTitle</MudText>
+                <MudStack Row="true" AlignItems="AlignItems.Start" Justify="Justify.FlexStart" Spacing="2">
+                    <MudIcon Icon="fa-duotone fa-coins" Color="Color.Primary" Size="Size.Large"></MudIcon>
+                    <MudText Typo="Typo.h4" Color="@Color.Primary">@HeaderTitle</MudText>
                     @if (CRUCMode == CRUDCModes.READ)
                     {
-                        <MudChip Size="Size.Small" Color="Color.Success" Class=@($"status-chip-tiny") T="string" Style="margin-top:-5px">View</MudChip>
+                        <MudChip Size="Size.Small" Color="Color.Success" Variant="Variant.Outlined" Class="moog-pg-banner-chip" T="string" Style="margin-top:-8px">VIEW</MudChip>
                     }
                     else if (CRUCMode == CRUDCModes.UPDATE)
                     {
-                        <MudChip Size="Size.Small" Color="Color.Info" Class=@($"status-chip-tiny") T="string">Update</MudChip>
+                        <MudChip Size="Size.Small" Color="Color.Primary" Variant="Variant.Outlined" Class="moog-pg-banner-chip" T="string" Style="margin-top:-8px">UPDATE</MudChip>
                     }
                     else if (CRUCMode == CRUDCModes.CREATE)
                     {
-                        <MudChip Size="Size.Small" Color="Color.Info" Class=@($"status-chip-tiny") T="string">New</MudChip>
+                        <MudChip Size="Size.Small" Color="Color.Info" Variant="Variant.Outlined" Class="moog-pg-banner-chip" T="string" Style="margin-top:-8px">NEW</MudChip>
                     }
                     else if (CRUCMode == CRUDCModes.CLONE)
                     {
-                        <MudChip Size="Size.Small" Color="Color.Info" Class=@($"status-chip-tiny") T="string">New (Clone)</MudChip>
+                        <MudChip Size="Size.Small" Color="Color.Info" Variant="Variant.Outlined" Class="moog-pg-banner-chip" T="string" Style="margin-top:-8px">NEW (Clone)</MudChip>
                     }
                 </MudStack>
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Spacing="2">
                     @if (IsViewMode)
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-btn-base moog-btn-gray" Color="Color.Default"
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="material-symbols-rounded/close">
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-xmark">
                             Close
                         </MudButton>
                     }
                     else
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-btn-base" Color="Color.Primary" StartIcon="material-symbols-rounded/save_as"
-                                   Disabled=@IsSaving OnClick="@(() => Save(false))">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-light fa-floppy-disk-circle-arrow-right">
                             Save
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-btn-base" Color="Color.Primary" StartIcon="material-symbols-rounded/save"
-                                   Disabled=@IsSaving OnClick="@(() => Save(true))">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-light fa-floppy-disk">
                             Save & Close
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-btn-base moog-btn-gray" Color="Color.Default" StartIcon="material-symbols-rounded/cancel"
-                                   Disabled=@IsSaving OnClick="Cancel">
+                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-circle-xmark">
                             Cancel
                         </MudButton>
                     }
                 </MudStack>
             </MudStack>
         </MudPaper>
-        <MudTabs Color="Color.Primary" Class="mt-3 moog-cruc-pg-mudtab" ActiveTabClass="moog-cruc-pg-mudtab-active" TabHeaderClass="moog-cruc-pg-mudtab-header" TabPanelsClass="moog-cruc-pg-mudtab-tab-panel"
-                 Style="height:calc(100vh - 185px);">
-            <MudTabPanel Icon="material-symbols-rounded/home" Text="Main">
-                <MudPaper Class="rounded-0" Elevation="1" Height="calc(100vh - 220px)" Style="overflow-y: auto;">
-                    <MudGrid Spacing="3" Class="pa-3">
-                        <MudItem xs="7">
-                            <MudTextField ReadOnly=@IsViewMode Clearable="true" ShrinkLabel="true" Class="moog-mud-form-field bordered" Required="true"
-                                          Label="Name"
-                                          @bind-Value="CurrentObject!.ObjectName" For="@(() => CurrentObject!.ObjectName)" @ref=_mtfObjName />
-                        </MudItem>
+        <MudTabs Color="Color.Primary" Class="moog-mudtab mt-4" ActiveTabClass="moog-mudtab-tab-active" TabButtonsClass="moog-mudtab-tab-btn" TabHeaderClass="moog-mudtab-tab-hdr" TabPanelsClass="moog-mudtab-tab-panel">
+            <MudTabPanel Icon="fa-duotone fa-home-lg" Text="Main" Class="moog-mudtabpanel" PanelClass="moog-mudtabpanel-panel">
+                <MudPaper Elevation="0" Square="true" Class="px-5 py-4" Height="calc(100% - var(--moog-cruc-pg-status-bar-height))" Style="overflow-y: auto; background-color: var(--tw-gray-50); scrollbar-width:auto; scrollbar-color:var(--tw-gray-300) var(--tw-gray-50)">
+                    <MudGrid Spacing="3" >
                         <MudItem xs="2">
-                            
+                            <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Variant="Variant.Text"
+                                          Class="moog-mudform-input moog-input-mono"
+                                          ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                          Label="ID" MaxLength="3"
+                                          @bind-Value="CurrentObject!.ObjectCode" For="@(() => CurrentObject!.ObjectCode)" Style="text-transform:uppercase" />
                         </MudItem>
                         <MudItem xs="3">
-                            <MudTextField ReadOnly=@IsViewMode Clearable="true" ShrinkLabel="true" Class="moog-mud-form-field bordered" Required="true"
-                                          Label="ID" Placeholder="A-Z, 0-9, -_" Mask="objIdMask"
-                                          @bind-Value="CurrentObject!.ObjectCode" For="@(() => CurrentObject!.ObjectCode)" />
+                            <MudAutocomplete Clearable="true" CoerceText="true" CoerceValue="false" Readonly="@IsViewMode" Required="false" ShrinkLabel="true"
+                                             Class="moog-mudform-input" FullWidth="true" PopoverClass="moog-mudautocomplete-popover" InputClass="moog-mudautocomplete-input" ListClass="moog-mudautocomplete-list" ListItemClass="moog-mudautocomplete-listitem"
+                                             ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                             AdornmentIcon="fa-solid fa-angle-down"
+                                             DebounceInterval="300" ToStringFunc=@(e => e != null ? e.ObjectName.NonNullValue("-") : "")
+                                             Label="Country" T="DropDownListItem"
+                                             Value="_selectedCountry" ValueChanged="OnCountryChanged"
+                                             SearchFunc="@SearchCountry" />
+                        </MudItem>
+                        <MudItem xs="6">
+                            <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Variant="Variant.Text"
+                                          Class="moog-mudform-input"
+                                          ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                          Label="Name" @ref=_mtfObjName
+                                          @bind-Value="CurrentObject!.ObjectName" For="@(() => CurrentObject!.ObjectName)" />
+                        </MudItem>
+                        <MudItem xs="1">
+                            <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                          Class="moog-mudform-input"
+                                          ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                          Label="Symbol" 
+                                          @bind-Value="CurrentObject!.Symbol" For="@(() => CurrentObject!.Symbol)" />
+                        </MudItem>
+                        <MudItem xs="2">
+                            <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                          Class="moog-mudform-input"
+                                          ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                          Label="Lowest Dinominator" Placeholder="1 / 10 / 1000"
+                                          @bind-Value="CurrentObject!.LowestDenominator" For="@(() => CurrentObject!.LowestDenominator)" />
+                        </MudItem>
+                        <MudItem xs="10">
                         </MudItem>
                     </MudGrid>
                 </MudPaper>
-                <MudPaper Height="26px" Elevation="1"
-                          Style="padding:0px; background-color:var(--material-blue-gray-50); border-top-left-radius:0px; border-top-right-radius:0px; border-bottom-left-radius: 8px; border-bottom-right-radius: 8px">
-                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="1" Style="height:100%; padding: 0px 10px">
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; color:var(--material-blue-gray-500)">Created by </MudText>
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; font-weight:600; color:var(--material-blue-gray-500)">@CurrentObject!.CreatedUser</MudText>
-                        @* <MudChip T="string" Class="status-chip-tiny" Style="font-size:8pt; padding-left:6px;padding-right:6px">@CurrentObject!.CreatedUser</MudChip> *@
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; color:var(--material-blue-gray-500)"> on </MudText>
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; font-weight:600; color:var(--material-blue-gray-500)">@(CurrentObject!.CreatedDateTimeText)</MudText>
-                        @* <MudChip T="string" Class="status-chip-tiny" Style="font-size:8pt; padding-left:6px;padding-right:6px">
-                                @(CurrentObject!.CreatedDateTime is null ? " - " : CurrentObject!.CreatedDateTime!.Value.ToString("dd-MMM-yyyy HH:mm:ss"))
-                            </MudChip> *@
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; color:var(--material-blue-gray-500)">| Last modified by </MudText>
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; font-weight:600; color:var(--material-blue-gray-500)">@CurrentObject!.ModifiedUser</MudText>
-                        @* <MudChip T="string" Class="status-chip-tiny" Style="font-size:8pt; padding-left:6px;padding-right:6px">@CurrentObject!.ModifiedUser</MudChip> *@
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; color:var(--material-blue-gray-500)"> on </MudText>
-                        <MudText Typo="Typo.subtitle1" Style="font-size:8pt; font-weight:600; color:var(--material-blue-gray-500)">@(CurrentObject!.ModifiedDateTimeText)</MudText>
-                        @* <MudChip T="string" Class="status-chip-tiny" Style="font-size:8pt; padding-left:6px;padding-right:6px">
-                                @(CurrentObject!.ModifiedDateTime is null ? " - " : CurrentObject!.ModifiedDateTime!.Value.ToString("dd-MMM-yyyy HH:mm:ss"))
-                            </MudChip> *@
+                <MudPaper Class="moog-mudpaper-cruc-pg-status" Height="var(--moog-cruc-pg-status-bar-height)" Elevation="0">
+                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="1" Style="height:100%; padding: 0px 16px">
+                        @if (CurrentObject.Id > 0)
+                        {
+                            <MudText Typo="Typo.subtitle1" Color="Color.Default">Created by </MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Primary" Style="font-weight:600">@CurrentObject!.CreatedUser</MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Default"> on </MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Primary" Style="font-weight:600">@(CurrentObject!.CreatedDateTimeText)</MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Default">| Last modified by </MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Primary" Style="font-weight:600">@CurrentObject!.ModifiedUser</MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Default"> on </MudText>
+                            <MudText Typo="Typo.subtitle1" Color="Color.Primary" Style="font-weight:600">@(CurrentObject!.ModifiedDateTimeText)</MudText>
+                        }
                     </MudStack>
                 </MudPaper>
             </MudTabPanel>
-            <MudTabPanel Icon="@Icons.Material.Rounded.Info" Text="Other Info">
-                    
-            </MudTabPanel>
-        </MudTabs>
+            <MudTabPanel Icon="fa-duotone fa-circle-info" Text="Other Info" Class="moog-mudtabpanel" PanelClass="moog-mudtabpanel-panel">
+                <MudPaper Elevation="0" Square="true" Height="100%" Class="moog-mudpaper-cruc-pg-tab-content">
+                    <MudGrid Spacing="3" Class="pa-3">
+                        </MudGrid>
+                    </MudPaper>
+                </MudTabPanel>
+            </MudTabs>
     </EditForm>
 }
 
@@ -108,6 +132,8 @@
     #region UI PARAM
     MudTextField<string>? _mtfObjName;
     IMask objIdMask = new RegexMask(@"^[A-Z0-9-_]{0,}$");
+    List<DropDownListItem> _countryList = [];
+    DropDownListItem? _selectedCountry;
     #endregion
 
     #region PAGE LIFECYCLE FUNCTIONS
@@ -169,24 +195,31 @@
     #endregion
 
     #region UI FUNCTIONS
-    // void OnParentChanged(int? parentId)
-    // {
-    //     CurrentObject!.ParentId = parentId;
+    async Task<IEnumerable<DropDownListItem>> SearchCountry(string value, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return _countryList;
+        }
+        else
+        {
+            return _countryList.Where(x => !string.IsNullOrEmpty(x.ObjectName) && x.ObjectName.ToLower().Contains(value.ToLower())).Take(50);
+        }
+    }
 
-    //     if (parentId.HasValue)
-    //     {
-    //         DropDownListItem? selectedItem = _validParents.FirstOrDefault(x => x.ObjectId == parentId.Value)!;
+    async Task OnCountryChanged(DropDownListItem? value)
+    {
+        _selectedCountry = value;
 
-    //         CurrentObject!.ParentCode = selectedItem!.ObjectCode;
-    //         CurrentObject!.HierarchyPath = $"{selectedItem!.HierarchyPath}>{CurrentObject!.ObjectCode}";
-    //     }
-    //     else
-    //     {
-    //         CurrentObject!.ParentCode = null;
-    //         CurrentObject!.HierarchyPath = CurrentObject!.ObjectCode;
-    //     }
-
-    // }
+        if (value == null)
+        {
+            CurrentObject!.CountryCode = null;
+        }
+        else
+        {
+            CurrentObject!.CountryCode = value.ObjectCode;
+        }
+    }
     #endregion
 
     #region DB UPDATE FUNCTIONS
@@ -242,7 +275,12 @@
     #region INTERNAL FUNCTIONS
     async Task PopulatedUIControls()
     {
-        
+        if (CurrentObject is null) return;
+
+        _countryList = await Uow.Countries.GetForDropdownSelect1Async();
+
+        if (!string.IsNullOrEmpty(CurrentObject.CountryCode))
+            _selectedCountry = _countryList.SingleOrDefault(x => x.ObjectCode == CurrentObject.CountryCode);
     }
     #endregion
 }

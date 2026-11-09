@@ -918,6 +918,8 @@
     #region INTERNAL FUNCTIONS
     async Task PopulatedUIControls()
     {
+        if (CurrentObject is null) return;
+
         _brandList = await Uow.Brands.GetAllBrandNamesAsync();
         _countryList = await Uow.Countries.GetForDropdownSelect1Async();
         _ownedItemCategoryList = await Uow.OwnedItemCategories.GetForDropdownSelectAsync();

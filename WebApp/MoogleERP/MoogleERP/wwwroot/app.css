@@ -24,10 +24,22 @@
 :root {
     font-family: 'Inter', sans-serif;
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
-    --base-font-size: 0.875rem;
-    --base-font-size-md: 0.875rem;
     --base-font-family: 'Inter', sans-serif;
     --moog-cruc-pg-status-bar-height: 32px;
+
+    --moog-fs-display: 2rem;      /* 32px */
+    --moog-fs-h1: 1.5rem;         /* 24px */
+    --moog-fs-h2: 1.25rem;        /* 20px */
+    --moog-fs-h3: 1.125rem;       /* 18px */
+    --moog-fs-h4: 1rem;           /* 16px */
+    --moog-fs-xl: 1.125rem;       /* 18px */
+    --moog-fs-lg: 1rem;      /* 16px */
+    --moog-fs-body: 0.875rem;     /* 14px */
+    --moog-fs-micro: 0.6875rem;    /* 11px */
+    --moog-fs-sm: 0.75rem;     /* 12px */
+    --moog-fs-xs: 0.625rem;    /* 10px */
+    --moog-fs-xxs: 0.5rem;    /* 8px */
+    --moog-fs-code: 0.8125rem;    /* 13px */
 
     --ssv-pharma-blue: #0B83CD;
     --ssv-pharma-blue-50: #F1F8FE;
@@ -43,7 +55,7 @@
     --ssv-pharma-blue-950: #0B2C46;
     --ssv-pharma-green: #01A54E;
     --vic-en-font-size-base: 10pt;
-    --vic-en-font-base: 'Inter', sans-serif;
+    --moog-font-base-en: 'Inter', 'Inter Fallback', sans-serif;
     --vic-kh-font-size-base: 12pt;
     --vic-kh-font-base: "Koh Santepheap", sans-serif;
     /*PRUDENTIAL THEME COLORS */

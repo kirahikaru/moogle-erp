@@ -106,17 +106,13 @@
                         </MudItem>
                         <MudItem xs="4">
                             <MudStack Row="true" AlignItems="AlignItems.Start" Spacing="1">
-                                <MudSelect Clearable="true" FullWidth="true" Immediate="false" ReadOnly="@IsViewMode" Required="true" ShrinkLabel="true"
-                                       Class="pru-ui-mudform-input" PopoverClass="pru-ui-mudselect-popover" InputClass="pru-ui-mudselect-input" ListClass="pru-ui-mudselect-list" OuterClass="pru-ui-mudselect-outer"
-                                       ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
-                                       AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Primary" 
-                                       Label="Category" InputId="CategoryCode"
-                                       T="string" Value=CurrentObject!.CategoryCode ValueChanged="OnCategoryChanged" For="@(() => CurrentObject.CategoryCode)" OnlyValidateIfDirty="true" Disabled=@(string.IsNullOrEmpty(CurrentObject!.AssetType))>
-                                    @foreach (DropdownSelectItem ctg in _categoryList)
-                                    {
-                                        <MudSelectItem Value=@ctg.Key>@ctg.Value</MudSelectItem>
-                                    }
-                                </MudSelect>
+                                <MudAutocomplete Clearable="true" Immediate="true" FullWidth="true" Readonly="@IsViewMode" Required="true" ShrinkLabel="true"
+                                                 Class="pru-ui-mudform-input" PopoverClass="pru-ui-mudautocomplete-popover" InputClass="pru-ui-mudautocomplete-input" ListClass="pru-ui-mudautocomplete-list" ListItemClass="pru-ui-mudautocomplete-listitem"
+                                                 CoerceText="true" CoerceValue="false" SearchFunc="SearchCategory"
+                                                 ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
+                                                 AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Primary"
+                                                 Label="Category" T="DropdownSelectItem" ToStringFunc="@(e => e == null ? null : $"{e.Value} ({e.Key})")"
+                                                 Value="_selectedCategory" ValueChanged="OnCategoryValueChanged" />
                                 @if (!string.IsNullOrEmpty(CurrentObject.CategoryCode))
                                 {
                                     <MudTooltip Text="Go to Category">
@@ -126,18 +122,13 @@
                             </MudStack>
                         </MudItem>
                         <MudItem xs="4">
-                            <MudSelect Clearable="true" FullWidth="true" Immediate="false" ReadOnly="@IsViewMode" Required="false" ShrinkLabel="true"
-                                       Class="pru-ui-mudform-input" PopoverClass="pru-ui-mudselect-popover" InputClass="pru-ui-mudselect-input" ListClass="pru-ui-mudselect-list" OuterClass="pru-ui-mudselect-outer"
-                                       ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
-                                       AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Primary"
-                                       Label="Sub-Category" Placeholder="Select a sub-category"
-                                       @bind-Value=CurrentObject!.SubCategory For="@(() => CurrentObject.SubCategory)" OnlyValidateIfDirty="true"
-                                       Disabled=@(string.IsNullOrEmpty(CurrentObject!.CategoryCode))>
-                                @foreach (DropdownSelectItem ctg in _subCategoryList)
-                                {
-                                    <MudSelectItem Value=@ctg.Value>@ctg.Value</MudSelectItem>
-                                }
-                            </MudSelect>
+                            <MudAutocomplete Clearable="true" Immediate="true" FullWidth="true" Readonly="@IsViewMode" Required="false" ShrinkLabel="true" Disabled=@(string.IsNullOrEmpty(CurrentObject!.CategoryCode))
+                                             Class="pru-ui-mudform-input" PopoverClass="pru-ui-mudautocomplete-popover" InputClass="pru-ui-mudautocomplete-input" ListClass="pru-ui-mudautocomplete-list" ListItemClass="pru-ui-mudautocomplete-listitem"
+                                             CoerceText="true" CoerceValue="false" SearchFunc="SearchSubCategory"
+                                             ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
+                                             AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Primary"
+                                             Label="Sub-Category" T="DropdownSelectItem" ToStringFunc="@(e => e == null ? null : $"{e.Value} ({e.Key})")"
+                                             Value="_selectedSubCategory" ValueChanged="OnSubCategoryValueChanged" />
                         </MudItem>
                         <MudItem xs="2">
                             @* <MudChip T="string" Size="Size.Medium" Class="@(!string.IsNullOrEmpty(@CurrentObject!.AssetState) ? _stateCssClassList[@CurrentObject.AssetState!] : "status-chip-default-dark")">
@@ -868,7 +859,10 @@
     IEnumerable<DropdownSelectItem> _assetStateList = AssetStates.GetForDropdownList();
     IEnumerable<DropdownSelectItem> _assetLifeCycleList = AssetLifeCycleStatuses.GetForDropdownList();
     IEnumerable<DropdownSelectItem> _categoryList = Enumerable.Empty<DropdownSelectItem>();
+    DropdownSelectItem? _selectedCategory;
+
     IEnumerable<DropdownSelectItem> _subCategoryList = Enumerable.Empty<DropdownSelectItem>();
+    DropdownSelectItem? _selectedSubCategory;
     IEnumerable<DropdownSelectItem> _vendorList = Enumerable.Empty<DropdownSelectItem>();
     List<DropdownSelectItem> _employeeList = [];
     bool _isEditingItem = false;
@@ -995,20 +989,77 @@
     private async Task OnAssetTypeChanged(string assetType)
     {
         CurrentObject!.AssetType = assetType;
+        CurrentObject!.CategoryCode = null;
+        CurrentObject!.CategoryName = null;
+        CurrentObject!.SubCategoryCode = null;
+        CurrentObject!.SubCategoryName = null;
 
         if (!string.IsNullOrEmpty(assetType))
         {
-            CurrentObject!.CategoryCode = null;
-            CurrentObject!.CategoryName = null;
-            CurrentObject!.SubCategory = null;
             _categoryList = await Uow.ITAssetCategories.GetForDropdownAsync(assetType, string.Empty);
+        }
+        else
+        {
+            _categoryList = Enumerable.Empty<DropdownSelectItem>();
+        }
+    }
+
+    async Task<IEnumerable<DropdownSelectItem>> SearchCategory(string value, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return _categoryList.Take(88);
+        }
+        else
+        {
+            return _categoryList.Where(x => x.Value.Contains(value, StringComparison.OrdinalIgnoreCase)).Take(88);
+        }
+    }
+
+    async Task OnCategoryValueChanged(DropdownSelectItem? item)
+    {
+        if (item != null)
+        {
+            CurrentObject!.CategoryCode = item.Key;
+            CurrentObject!.CategoryName = item.Value;
+            CurrentObject!.SubCategoryCode = null;
+            CurrentObject!.SubCategoryName = null;
+            _subCategoryList = await Uow.ITAssetCategories.GetByParentForDropdownAsync(item.Key);
         }
         else
         {
             CurrentObject!.CategoryCode = null;
             CurrentObject!.CategoryName = null;
-            CurrentObject!.SubCategory = null;
-            _categoryList = Enumerable.Empty<DropdownSelectItem>();
+            CurrentObject!.SubCategoryCode = null;
+            CurrentObject!.SubCategoryName = null;
+
+            _subCategoryList = [];
+        }
+    }
+
+    async Task<IEnumerable<DropdownSelectItem>> SearchSubCategory(string value, CancellationToken token)
+    {
+        if (string.IsNullOrEmpty(value))
+        {
+            return _subCategoryList.Take(88);
+        }
+        else
+        {
+            return _subCategoryList.Where(x => x.Value.Contains(value, StringComparison.OrdinalIgnoreCase)).Take(88);
+        }
+    }
+
+    async Task OnSubCategoryValueChanged(DropdownSelectItem? item)
+    {
+        if (item != null)
+        {
+            CurrentObject!.SubCategoryCode = item.Key;
+            CurrentObject!.SubCategoryName = item.Value;
+        }
+        else
+        {
+            CurrentObject!.SubCategoryCode = null;
+            CurrentObject!.SubCategoryName = null;
         }
     }
 
@@ -1050,7 +1101,7 @@
         {
             CurrentObject!.CategoryCode = categoryCode;
             CurrentObject!.CategoryName = _categoryList.FirstOrDefault(x => x.Key == categoryCode)?.Value;
-            CurrentObject!.SubCategory = null;
+
             _subCategoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject.AssetType!, categoryCode);
 
             if (categoryCode == "SERVER")
@@ -1072,7 +1123,6 @@
         {
             CurrentObject!.CategoryCode = null;
             CurrentObject!.CategoryName = null;
-            CurrentObject!.SubCategory = null;
 
             if (CurrentObject!.ServerInfo != null && CurrentObject!.ServerInfo.Id == 0)
             {
@@ -1509,7 +1559,14 @@
 
             if (!string.IsNullOrEmpty(CurrentObject!.CategoryCode))
             {
+                _selectedCategory = _categoryList.SingleOrDefault<DropdownSelectItem>(x => x.Key == CurrentObject!.CategoryCode);
+
                 _subCategoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType, CurrentObject!.CategoryCode);
+
+                if (!string.IsNullOrEmpty(CurrentObject!.SubCategoryCode))
+                {
+                    _selectedSubCategory = _subCategoryList.SingleOrDefault<DropdownSelectItem>(x => x.Key == CurrentObject!.SubCategoryCode);
+                }
             }
         }
 

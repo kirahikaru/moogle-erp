@@ -41,6 +41,10 @@ public class Employee : AuditObject
 	public DateTime? BirthDate { get; set; }
 	public DateTime? HiredDate { get; set; }
 	public DateTime? JoinedDate { get; set; }
+	[DataType(DataType.EmailAddress, ErrorMessage = "Invalid 'Work Email' format.")]
+	public string? WorkEmail { get; set; }
+	[DataType(DataType.EmailAddress, ErrorMessage = "Invalid 'Personal Email' format.")]
+	public string? PersonalEmail { get; set; }
 	public DateTime? LastDay { get; set; }
 	public string? JobGrade { get; set; }
 	public string? PruGlobalGrade { get; set; }

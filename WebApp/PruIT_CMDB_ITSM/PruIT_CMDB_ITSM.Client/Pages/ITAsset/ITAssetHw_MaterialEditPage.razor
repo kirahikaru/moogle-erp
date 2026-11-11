@@ -85,8 +85,8 @@
                         <MudItem xs="4">
                             @if (!string.IsNullOrEmpty(CurrentObject!.CategoryCode))
                             {
-                                <MudSelect Label="Sub-Category" @bind-Value=CurrentObject!.SubCategory Clearable="true" ReadOnly="@IsViewMode" Dense="true" Class="form-field-base"
-                                For="@(() => CurrentObject.SubCategory)" OnlyValidateIfDirty="true">
+                                <MudSelect Label="Sub-Category" @bind-Value=CurrentObject!.SubCategoryCode Clearable="true" ReadOnly="@IsViewMode" Dense="true" Class="form-field-base"
+                                    For="@(() => CurrentObject.SubCategoryCode)" OnlyValidateIfDirty="true">
                                     @foreach (DropdownSelectItem ctg in _subCategoryList)
                                     {
                                         <MudSelectItem Value=@ctg.Value>@ctg.Value</MudSelectItem>
@@ -375,12 +375,19 @@
     IEnumerable<DropdownSelectItem> _assetStateList = AssetStates.GetForDropdownList();
     IEnumerable<DropdownSelectItem> _assetLifeCycleList = AssetLifeCycleStatuses.GetForDropdownList();
     IEnumerable<DropdownSelectItem> _categoryList = Enumerable.Empty<DropdownSelectItem>();
+    DropdownSelectItem? _selectedCategory;
+
     IEnumerable<DropdownSelectItem> _subCategoryList = Enumerable.Empty<DropdownSelectItem>();
+    DropdownSelectItem? _selectedSubCategory;
     IEnumerable<DropdownSelectItem> _vendorList = Enumerable.Empty<DropdownSelectItem>();
+    List<DropdownSelectItem> _employeeList = [];
     ITAssetAuditTrail? _tempItemToAdd;
     MudDataGrid<ITAssetAuditTrail> _auditTrailDataGrid = new();
     IEnumerable<string> _envList = ["DEV", "UAT", "PRD", "SIT"];
     IEnumerable<string> _zoneList = ["Azure", "On-Prem"];
+
+    DropdownSelectItem? _requestor;
+    DropdownSelectItem? _currentUser;
 
     PatternMask ipMask = new PatternMask("###.###.###.###")
         {
@@ -453,18 +460,8 @@
 
         HeaderTitle = ObjectDisplayName;
 
-        _vendorList = await Uow.Vendors.GetForDropdownSelectAsync();
-        _categoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType!);
-
-        if (!string.IsNullOrEmpty(CurrentObject!.AssetType))
-        {
-            _categoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType);
-
-            if (!string.IsNullOrEmpty(CurrentObject!.CategoryCode))
-            {
-                _subCategoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType, CurrentObject!.CategoryCode);
-            }
-        }
+        if (CurrentObject != null)
+            await PopulateUIControls();
     }
     #endregion
 
@@ -472,19 +469,17 @@
     private async Task OnAssetTypeChanged(string assetType)
     {
         CurrentObject!.AssetType = assetType;
+        CurrentObject!.CategoryCode = null;
+        CurrentObject!.CategoryName = null;
+        CurrentObject!.SubCategoryCode = null;
+        CurrentObject!.SubCategoryName = null;
 
         if (!string.IsNullOrEmpty(assetType))
         {
-            CurrentObject!.CategoryCode = null;
-            CurrentObject!.CategoryName = null;
-            CurrentObject!.SubCategory = null;
             _categoryList = await Uow.ITAssetCategories.GetForDropdownAsync(assetType, string.Empty);
         }
         else
         {
-            CurrentObject!.CategoryCode = null;
-            CurrentObject!.CategoryName = null;
-            CurrentObject!.SubCategory = null;
             _categoryList = Enumerable.Empty<DropdownSelectItem>();
         }
     }
@@ -495,7 +490,7 @@
         {
             CurrentObject!.CategoryCode = categoryCode;
             CurrentObject!.CategoryName = _categoryList.FirstOrDefault(x => x.Key == categoryCode)?.Value;
-            CurrentObject!.SubCategory = null;
+            
             _subCategoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject.AssetType!, categoryCode);
 
             if (categoryCode == "SERVER")
@@ -517,7 +512,6 @@
         {
             CurrentObject!.CategoryCode = null;
             CurrentObject!.CategoryName = null;
-            CurrentObject!.SubCategory = null;
 
             if (CurrentObject!.ServerInfo != null && CurrentObject!.ServerInfo.Id == 0)
             {
@@ -674,5 +668,54 @@
     #endregion
 
     #region INTERNAL FUNCTION
+    private async Task PopulateUIControls()
+    {
+        _vendorList = await Uow.Vendors.GetForDropdownListAsync(PruLBUs.PCLA);
+        _categoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType!);
+
+        if (!string.IsNullOrEmpty(CurrentObject!.AssetType))
+        {
+            _categoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType);
+
+            if (!string.IsNullOrEmpty(CurrentObject!.CategoryCode))
+            {
+                _selectedCategory = _categoryList.SingleOrDefault<DropdownSelectItem>(x => x.Key == CurrentObject!.CategoryCode);
+
+                _subCategoryList = await Uow.ITAssetCategories.GetForDropdownAsync(CurrentObject!.AssetType, CurrentObject!.CategoryCode);
+
+                if (!string.IsNullOrEmpty(CurrentObject!.SubCategoryCode))
+                {
+                    _selectedSubCategory = _subCategoryList.SingleOrDefault<DropdownSelectItem>(x => x.Key == CurrentObject!.SubCategoryCode);
+                }
+            }
+        }
+
+        _employeeList = (await Uow.Employees.GetForDropdownAsync()).ToList();
+
+        if (CurrentObject!.Requestor != null)
+        {
+            if (_employeeList.Count(x => x.Key == CurrentObject!.Requestor.EmpID) == 1)
+            {
+                _requestor = _employeeList.SingleOrDefault<DropdownSelectItem>(x => x.Key == CurrentObject!.Requestor.EmpID);
+            }
+            else
+            {
+
+            }
+        }
+
+        if (CurrentObject!.CurrentUser != null)
+        {
+            if (_employeeList.Count(x => x.Key == CurrentObject!.CurrentUser.EmpID) == 1)
+            {
+                _currentUser = _employeeList.SingleOrDefault<DropdownSelectItem>(x => x.Key == CurrentObject!.CurrentUser.EmpID);
+            }
+            else
+            {
+
+            }
+        }
+    }
     #endregion
+
 }

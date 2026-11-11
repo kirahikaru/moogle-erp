@@ -16,7 +16,7 @@
 	</MudStack>
 </MudPaper>
 <MudPaper Class="pru-std-card-white mt-4" Outlined="true" Elevation="0" Height="100%" Width="100%" Style="overflow-y:hidden">
-	<MudStack Class="pa-6" Row="true" AlignItems="AlignItems.Start" Justify="Justify.FlexStart" StretchItems="StretchItems.None">
+	<MudStack Class="pa-6" Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" StretchItems="StretchItems.None">
 		<MudTextField Clearable="true" ShrinkLabel="true" Immediate="true" Variant="Variant.Text" Class="pru-ui-mudform-input"
 					  ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
 					  AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
@@ -121,7 +121,7 @@
             <PropertyColumn Title="Category" Property="x => x.CategoryName"
                             HeaderClass="pru-ui-muddatagrid-hdr main-pg" CellClass="pru-ui-muddatagrid-cell"
 							HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap" />
-            <PropertyColumn Title="Sub-Category" Property="x => x.SubCategory"
+            <PropertyColumn Title="Sub-Category" Property="x => x.SubCategoryName"
                             HeaderClass="pru-ui-muddatagrid-hdr main-pg" CellClass="pru-ui-muddatagrid-cell"
 							HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap" />
 			<PropertyColumn Title="Staff ID" Property="x => x.CurrentUserDisplayName" Sortable="false"

@@ -79,7 +79,7 @@
                                            @bind-Date=@CurrentObject.EffectiveDate For="@(() => CurrentObject.EffectiveDate)" />
                         </MudItem>
                         <MudItem xs="2">
-                            <MudTextField ReadOnly=@IsViewMode Clearable="true" ShrinkLabel="true" Class="pru-ui-mudform-input" Required="true"
+                            <MudTextField Clearable="true" FullWidth="true" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Class="pru-ui-mudform-input"
                                           ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
                                           Label="Ref #" MaxLength="80"
                                           @bind-Value=CurrentObject!.ObjectCode For="@(() => CurrentObject.ObjectCode)" OnlyValidateIfDirty="false" />
@@ -346,7 +346,7 @@
                                         </PropertyColumn>
                                         <PropertyColumn Title="Start Date" Property="x => x.CoverageStartDate" Sortable="false" Filterable="false" Format="dd-MMM-yyyy"
                                                         HeaderClass="pru-ui-muddatagrid-hdr cruc-pg-items" CellClass="pru-ui-muddatagrid-cell reddit-mono-400"
-                                                        HeaderStyle="justify-items:center; min-width:110px" CellStyle="text-align:center"
+                                                        HeaderStyle="justify-items:center; min-width:110px" CellStyle="white-space:nowrap; text-align:center"
                                                         Context="qi">
                                             <EditTemplate>
                                                 
@@ -354,7 +354,7 @@
                                         </PropertyColumn>
                                         <PropertyColumn Title="End Date" Property="x => x.CoverageEndDate" Format="dd-MMM-yyyy" Filterable="false" Sortable="false"
                                                         HeaderClass="pru-ui-muddatagrid-hdr cruc-pg-items" CellClass="pru-ui-muddatagrid-cell reddit-mono-400"
-                                                        HeaderStyle="justify-items:center; min-width:110px" CellStyle="text-align:center"
+                                                        HeaderStyle="justify-items:center; min-width:110px" CellStyle="white-space:nowrap; text-align:center"
                                                         Context="qi" FooterClass="reddit-mono-400">
                                             <EditTemplate>
 
@@ -365,7 +365,7 @@
                                         </PropertyColumn>
                                         <PropertyColumn Title="Total Amount" Property="x => x.TotalAmount" Format="@(CurrentObject!.CurrencyCode == PruGC.Currencies.USD ? "#,##0.00" : "#,##0")"
                                                         HeaderClass="pru-ui-muddatagrid-hdr cruc-pg-items" CellClass="pru-ui-muddatagrid-cell pru-ui-font-mono" Required=false Editable="false"
-                                                        HeaderStyle="min-width:115px" CellStyle="text-align:right"
+                                                        HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap; text-align:right"
                                                         Filterable="false" Sortable="false" AggregateDefinition="@_itemAggr" FooterStyle="font-size:12px; padding-inline-start: 1px; padding-inline-end:8px; text-align:right"
                                                         Context="qi" FooterClass="reddit-mono-400">
                                             <EditTemplate>
@@ -563,7 +563,7 @@
                                                                          CoerceText="true" CoerceValue="true" SearchFunc="SearchFinActTracker"
                                                                          ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
                                                                          AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Primary"
-                                                                         Label="GL Account" T="FinActivityTracker" ToStringFunc="@(e => e == null ? null : $"{e.ObjectCode} - {e.ObjectName}")"
+                                                                         Label="Activity Tracker" T="FinActivityTracker" ToStringFunc="@(e => e == null ? null : $"{e.ObjectCode} - {e.ObjectName}")"
                                                                          Value="expItem.Item.FinActTracker" ValueChanged="@(args => OnFinActTrackerValueChanged(expItem.Item, args))" />
                                                         </MudItem>
                                                     @* <MudItem xs="3">
@@ -608,7 +608,7 @@
                                                                        Class="pru-ui-muddatepicker"
                                                                        ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
                                                                        AdornmentIcon="fa-duotone fa-light fa-calendar-days" AdornmentColor=@Color.Primary
-                                                                       Label="From Date" DateFormat="dd-MM-yyyy"
+                                                                       Label="From Date" Placeholder="dd-mm-yyyy" DateFormat="dd-MM-yyyy"
                                                                        @bind-Date=@expItem.Item.FromDate For="@(() => expItem.Item.FromDate)" />
 
                                                     </MudItem>
@@ -617,7 +617,7 @@
                                                                        Class="pru-ui-muddatepicker"
                                                                        ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
                                                                        AdornmentIcon="fa-duotone fa-light fa-calendar-days" AdornmentColor=@Color.Primary
-                                                                       Label="To Date" DateFormat="dd-MM-yyyy"
+                                                                       Label="To Date" Placeholder="dd-mm-yyyy" DateFormat="dd-MM-yyyy"
                                                                        @bind-Date=@expItem.Item.ToDate For="@(() => expItem.Item.ToDate)" />
                                                     </MudItem>
                                                     <MudItem xs="2">
@@ -625,7 +625,7 @@
                                                                        Class="pru-ui-muddatepicker"
                                                                        ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
                                                                        AdornmentIcon="fa-duotone fa-light fa-calendar-days" AdornmentColor=@Color.Primary
-                                                                       Label="Effective Date" DateFormat="dd-MM-yyyy"
+                                                                       Label="Effective Date" Placeholder="dd-mm-yyyy" DateFormat="dd-MM-yyyy"
                                                                        @bind-Date=@expItem.Item.EffectiveDate For="@(() => expItem.Item.EffectiveDate)" />
                                                         
                                                     </MudItem>
@@ -1348,6 +1348,18 @@
     void StartedEditingExpItem(ExpenseItem item)
     {
         _isEditingExpItemDataGrid = true;
+
+        if ((item.GLAccount is null && !string.IsNullOrEmpty(item.AccountCode) && _glAccountList.Count() > 0) ||
+            (item.GLAccount is not null && !item.GLAccount.ObjectCode!.Equals(item.AccountCode)))
+        {
+            item.GLAccount = _glAccountList.SingleOrDefault<GLAccount>(x => x.ObjectCode == item.AccountCode);
+        }
+
+        if ((item.FinActTracker is null && !string.IsNullOrEmpty(item.FinActTrackerID) && _finActTrackerList.Count() > 0) ||
+            (item.FinActTracker is not null && !item.FinActTracker.ObjectCode!.Equals(item.FinActTrackerID)))
+        {
+            item.FinActTracker = _finActTrackerList.SingleOrDefault<FinActivityTracker>(x => x.ObjectCode == item.FinActTrackerID);
+        }
     }
 
     void CanceledEditingExpItem(ExpenseItem item)

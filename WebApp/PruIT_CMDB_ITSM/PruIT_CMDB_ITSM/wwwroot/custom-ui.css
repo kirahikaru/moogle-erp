@@ -733,6 +733,13 @@
     
 }
 
+.pru-ui-mudicon {
+    &.mud-icon-size-small {
+        width: 24px;
+        font-size: 1.125rem;
+    }
+}
+
 .pru-mud-checkbox {
     & .mud-icon-button {
         padding: 4px;
@@ -1331,6 +1338,11 @@
             font-weight: 500;
             margin-inline-start: 8px;
         }
+
+        > .mud-icon-size-medium {
+            font-size: 1rem;
+        }
+
 
         &:hover {
             /* border-right: solid 3px var(--pru-red-default); */

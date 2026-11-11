@@ -1,4 +1,5 @@
 ﻿using Dapper;
+using DataLayer.GlobalConstant.Pru;
 using DataLayer.Models.Pru.IT;
 using static Dapper.SqlMapper;
 
@@ -21,6 +22,7 @@ public interface IITAssetCategoryRepos : IBaseRepos<ITAssetCategory>
 		IEnumerable<SqlFilterCond>? filterConds = null,
 		List<int>? excludeIdList = null);
 
+	Task<IEnumerable<DropdownSelectItem>> GetByParentForDropdownAsync(string parentCode);
 	Task<IEnumerable<DropdownSelectItem>> GetForDropdownAsync(string assetType, int parentId = 0);
 	Task<IEnumerable<DropdownSelectItem>> GetForDropdownAsync(string assetType, string parentCode);
 
@@ -209,6 +211,31 @@ public class ITAssetCategoryRepos(IDbContext dbContext) : BaseRepos<ITAssetCateg
 
 		sbSql.OrderBy("t.ObjectName ASC");
 		param.Add("@AssetType", assetType, DbType.AnsiString);
+
+		string sql = sbSql.AddTemplate($"SELECT /**select**/ FROM {DbObject.MsSqlTable} t /**where**/ /**orderby**/").RawSql;
+
+		return await cn.QueryAsync<DropdownSelectItem>(sql, param);
+	}
+
+	public async Task<IEnumerable<DropdownSelectItem>> GetByParentForDropdownAsync(string parentCode)
+	{
+		SqlBuilder sbSql = new();
+		DynamicParameters param = new();
+
+		using var cn = DbContext.DbCxn;
+
+		sbSql.Select("t.Id");
+		sbSql.Select("'Key'=t.ObjectCode");
+		sbSql.Select("'Value'=t.ObjectName");
+		sbSql.Where("t.IsDeleted=0");
+		sbSql.Where("t.AssetType=@AssetType");
+
+		sbSql.Where("t.ParentId IS NOT NULL");
+		sbSql.Where("t.ParentCode IS NOT NULL");
+		sbSql.Where("t.ParentCode=@ParentCode");
+		param.Add("@ParentCode", parentCode, DbType.AnsiString);
+
+		sbSql.OrderBy("t.ObjectName ASC");
 
 		string sql = sbSql.AddTemplate($"SELECT /**select**/ FROM {DbObject.MsSqlTable} t /**where**/ /**orderby**/").RawSql;
 

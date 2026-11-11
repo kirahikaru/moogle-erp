@@ -62,7 +62,8 @@ public class ITAsset : AuditObject
 	public string? SKU { get; set; }
 	public string? CategoryCode { get; set; }
 	public string? CategoryName { get; set; }
-	public string? SubCategory { get; set; }
+	public string? SubCategoryCode { get; set; }
+	public string? SubCategoryName { get; set; }
 	public string? SvcDeskTicketNo { get; set; }
 	public string? RequestUserID { get; set; }
 	public string? RequestUserName { get; set; }

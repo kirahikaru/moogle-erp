@@ -95,6 +95,6 @@ public class GLAccountRepos(IDbContext dbContext) : BaseRepos<GLAccount>(dbConte
 
 	public override List<string> GetSearchOrderbBy()
 	{
-		return ["t.IsCurrent DESC", "t.BudgetYear DESC", "t.LBU", "t.VersionName DESC", "t.GroupingL1 ASC", "t.GroupingL2 ASC", "t.GroupingL3 ASC", "t.ObjectName ASC"];
+		return ["t.ObjectCode ASC"];
 	}
 }

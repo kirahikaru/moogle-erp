@@ -66,9 +66,12 @@
                 </CellTemplate>
             </TemplateColumn>
             <Component />
-            <PropertyColumn Title="Surname" Property="x => x.Surname"
+			<PropertyColumn Title="Work Email" Property="x => x.WorkEmail" 
+							HeaderClass="pru-ui-muddatagrid-hdr main-pg" CellClass="pru-ui-muddatagrid-cell"
+							CellStyle="white-space:nowrap" />
+            <PropertyColumn Title="Surname" Property="x => x.Surname" Hidden="true"
                             HeaderClass="pru-ui-muddatagrid-hdr main-pg" CellClass="pru-ui-muddatagrid-cell" />
-			<PropertyColumn Title="Given Name" Property="x => x.GivenName"
+			<PropertyColumn Title="Given Name" Property="x => x.GivenName" Hidden="true"
                             HeaderClass="pru-ui-muddatagrid-hdr main-pg" CellClass="pru-ui-muddatagrid-cell"
                             HeaderStyle="min-width:200px" />
 			<PropertyColumn Title="Emp ID" Property="x => x.EmpID"

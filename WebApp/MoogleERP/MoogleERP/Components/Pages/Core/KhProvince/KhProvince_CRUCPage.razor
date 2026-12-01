@@ -32,23 +32,23 @@
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Spacing="2">
                     @if (IsViewMode)
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="material-symbols-rounded/close">
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-circle-xmark">
                             Close
                         </MudButton>
                     }
                     else
                     {
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-regular fa-floppy-disk-circle-arrow-right">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-light fa-floppy-disk-circle-arrow-right">
                             Save
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-regular fa-floppy-disk">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-light fa-floppy-disk">
                             Save & Close
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" 
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-regular fa-circle-xmark">
+                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-circle-xmark">
                             Cancel
                         </MudButton>
                     }
@@ -57,23 +57,23 @@
         </MudPaper>
         <MudTabs Color="Color.Primary" Class="moog-mudtab mt-4" ActiveTabClass="moog-mudtab-tab-active" TabButtonsClass="moog-mudtab-tab-btn" TabHeaderClass="moog-mudtab-tab-hdr" TabPanelsClass="moog-mudtab-tab-panel">
             <MudTabPanel Icon="fa-duotone fa-home-lg" Text="Main" Class="moog-mudtabpanel" PanelClass="moog-mudtabpanel-panel">
-                <MudPaper Elevation="0" Square="true" Height="calc(100% - var(--moog-cruc-pg-status-bar-height))" Style="overflow-y: auto; background-color: var(--tw-gray-50); scrollbar-width:auto; scrollbar-color:var(--tw-gray-300) var(--tw-gray-50)">
-                    <MudGrid Spacing="4" Class="py-4 px-4" Style="margin-left:-8px">
-                        <MudItem xs="6">
+                <MudPaper Elevation="0" Class="px-5 py-4" Square="true" Height="calc(100% - var(--moog-cruc-pg-status-bar-height))" Style="overflow-y: auto; background-color: var(--tw-gray-50); scrollbar-width:auto; scrollbar-color:var(--tw-gray-300) var(--tw-gray-50)">
+                    <MudGrid Spacing="3">
+                        <MudItem xs="4">
                             <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Variant="Variant.Text"
                                           Class="moog-mudform-input"
                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                           Label="Name" @ref=_mtfObjName
                                           @bind-Value="CurrentObject!.ObjectName" For="@(() => CurrentObject!.ObjectName)" />
                         </MudItem>
-                        <MudItem xs="4">
+                        <MudItem xs="3">
                             <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Variant="Variant.Text"
-                                          Class="moog-mudform-input"
+                                          Class="moog-mudform-input moog-lang-kh"
                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                           Label="Name (Kh)" Placeholder="ឈ្មោះខ្មែរ"
                                           @bind-Value="CurrentObject!.NameKh" For="@(() => CurrentObject!.NameKh)" />
                         </MudItem>
-                        <MudItem xs="2">
+                        <MudItem xs="1">
                             <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Variant="Variant.Text"
                                           Class="moog-mudform-input"
                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
@@ -84,14 +84,14 @@
                             <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                           Class="moog-mudform-input"
                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                          Label="Code 2"
+                                          Label="Code 2" Placeholder="XX" MaxLength="2"
                                           @bind-Value="CurrentObject!.Code2" For="@(() => CurrentObject!.Code2)" Style="text-transform:uppercase" />
                         </MudItem>
                         <MudItem xs="1">
                             <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                           Class="moog-mudform-input"
                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                          Label="Code 3"
+                                          Label="Code 3" Placeholder="XXX" MaxLength="3"
                                           @bind-Value="CurrentObject!.Code3" For="@(() => CurrentObject!.Code3)" Style="text-transform:uppercase" />
                         </MudItem>
                         <MudItem xs="2">
@@ -100,8 +100,6 @@
                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                           Label="Postal Code"
                                           @bind-Value="CurrentObject!.PostalCode" For="@(() => CurrentObject!.PostalCode)" Style="text-transform:uppercase" />
-                        </MudItem>
-                        <MudItem xs="8">
                         </MudItem>
                         @if (CurrentObject!.Id > 0)
                         {
@@ -269,7 +267,7 @@
     #region PAGE LIFECYCLE FUNCTIONS
     public override Task SetParametersAsync(ParameterView parameters)
     {
-        UrlPrefix = "/rms/item";
+        UrlPrefix = "/core/kh-province";
         return base.SetParametersAsync(parameters);
     }
 

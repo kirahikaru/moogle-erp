@@ -33,23 +33,23 @@
                 <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Spacing="2">
                     @if (IsViewMode)
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="material-symbols-rounded/close">
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Default" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-xmark">
                             Close
                         </MudButton>
                     }
                     else
                     {
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-regular fa-floppy-disk-circle-arrow-right">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(false))" StartIcon="fa-light fa-floppy-disk-circle-arrow-right">
                             Save
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small" DropShadow="false" Class="moog-mudbutton"
-                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-regular fa-floppy-disk">
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton"
+                                   Disabled=@IsSaving OnClick="@(() => Save(true))" StartIcon="fa-light fa-floppy-disk">
                             Save & Close
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" 
-                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-regular fa-circle-xmark">
+                        <MudButton Variant="Variant.Filled" Color="Color.Default" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" 
+                                   Disabled=@IsSaving OnClick="Cancel" StartIcon="fa-light fa-circle-xmark">
                             Cancel
                         </MudButton>
                     }
@@ -70,14 +70,14 @@
                             </MudItem>
                             <MudItem xs="4">
                                 <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                              Class="moog-mudform-input"
+                                              Class="moog-mudform-input moog-lang-kh"
                                               ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                               Label="Name (Kh)" Placeholder="ឈ្មោះខ្មែរ"
                                               @bind-Value="CurrentObject!.ObjectNameKh" For="@(() => CurrentObject!.ObjectNameKh)"  />
                             </MudItem>
                             <MudItem xs="2">
                                 <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="true" ShrinkLabel="true" Variant="Variant.Text"
-                                              Class="moog-mudform-input"
+                                              Class="moog-mudform-input moog-input-mono"
                                               ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                               Label="ID" 
                                               @bind-Value="CurrentObject!.ObjectCode" For="@(() => CurrentObject!.ObjectCode)" Style="text-transform:uppercase" />
@@ -146,7 +146,7 @@
                             <MudItem xs="4">
                                 <MudStack Row="true" Spacing="0">
                                     <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                  Class="moog-mudform-input"
+                                                  Class="moog-mudform-input moog-input-mono"
                                                   ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                   AdornmentIcon="material-symbols-rounded/confirmation_number" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                   Label="MPN"
@@ -160,7 +160,7 @@
                             <MudItem xs="4">
                                 <MudStack Row="true" Spacing="0">
                                     <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                  Class="moog-mudform-input"
+                                                  Class="moog-mudform-input moog-input-mono"
                                                   ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                   AdornmentIcon="material-symbols-rounded/confirmation_number" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                   Label="SKU"
@@ -173,18 +173,18 @@
                             </MudItem>
                             <MudItem xs="3">
                                 <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                              Class="moog-mudform-input"
+                                              Class="moog-mudform-input moog-input-mono"
                                               ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                              AdornmentIcon="material-symbols-rounded/barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
+                                              AdornmentIcon="fa-duotone fa-light fa-rectangle-barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                               Label="Barcode"
                                               @bind-Value="CurrentObject!.Barcode" For="@(() => CurrentObject!.Barcode)" />
                             </MudItem>
                             <MudItem xs="3">
                                 <MudStack Row="true" Spacing="0">
                                     <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                  Class="moog-mudform-input"
+                                                  Class="moog-mudform-input moog-input-mono"
                                                   ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                  AdornmentIcon="material-symbols-rounded/barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
+                                                  AdornmentIcon="fa-duotone fa-light fa-rectangle-barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                   Label="EAN" MaxLength="13"
                                                   @bind-Value="CurrentObject!.EAN" For="@(() => CurrentObject!.EAN)" />
                                     <MudTooltip Text="European Article Number. Here we refer to EAN-13."
@@ -196,9 +196,9 @@
                             <MudItem xs="3">
                                 <MudStack Row="true" Spacing="0" >
                                     <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                  Class="moog-mudform-input"
+                                                  Class="moog-mudform-input moog-input-mono"
                                                   ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                  AdornmentIcon="material-symbols-rounded/barcode" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
+                                                  AdornmentIcon="fa-duotone fa-light fa-rectangle-barcode" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
                                                   Label="ISBN" HelperTextOnFocus="false" MaxLength="13"
                                                   @bind-Value="CurrentObject!.ISBN" For="@(() => CurrentObject!.ISBN)" />
                                     <MudTooltip Text="International Standard Book Number is a numeric commercial book identifier that is intended to be unique. Can input ISBN-13 or ISBN-10 without the dash."
@@ -210,9 +210,9 @@
                             <MudItem xs="3">
                                 <MudStack Row="true" Spacing="0" >
                                     <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                  Class="moog-mudform-input"
+                                                  Class="moog-mudform-input moog-input-mono"
                                                   ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                  AdornmentIcon="material-symbols-rounded/barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
+                                                  AdornmentIcon="fa-duotone fa-light fa-rectangle-barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                   Label="UPC"
                                                   @bind-Value="CurrentObject!.UPC" For="@(() => CurrentObject!.UPC)" />
                                     <MudTooltip Text="Universal Product Code is a barcode symbology that is widely used worldwide for tracking trade items in stores. UPC consists of 12 digits that are uniquely assigned to each trade item."
@@ -225,7 +225,7 @@
                                 <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                               Class="moog-mudform-input"
                                               ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                              AdornmentIcon="material-symbols-rounded/link" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
+                                              AdornmentIcon="fa-duotone fa-thin fa-link" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                               Label="Info Link"
                                               @bind-Value="CurrentObject!.InfoLink" For="@(() => CurrentObject!.InfoLink)" />
                             </MudItem>
@@ -233,7 +233,7 @@
                                 <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                               Class="moog-mudform-input"
                                               ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                              AdornmentIcon="material-symbols-rounded/link" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
+                                              AdornmentIcon="fa-duotone fa-thin fa-cart-shopping" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                               Label="Purchase Link"
                                               @bind-Value="CurrentObject!.PurchaseLink" For="@(() => CurrentObject!.PurchaseLink)" />
                             </MudItem>
@@ -278,21 +278,21 @@
                                             <MudSelectItem T="string" Value="@uom.ObjectCode">@uom.NameWithSymbol</MudSelectItem>
                                         }
                                     </MudSelect>
-                                    <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                    <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                      Class="moog-mudform-input"
                                                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                      Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
                                                      Label="Height" T="decimal?" Placeholder="Height"
                                                      @bind-Value="CurrentObject!.DimensionHeight" For="(() => CurrentObject.DimensionHeight)"
                                                      Step="0.1M" Format="#,##0.##" />
-                                    <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                    <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                      Class="moog-mudform-input"
                                                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                      Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
                                                      Label="Length" Placeholder="Length" T="decimal?"
                                                      @bind-Value="CurrentObject!.DimensionLength" For="(() => CurrentObject.DimensionLength)"
                                                      Step="0.1M" Format="#,##0.##" />
-                                    <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                    <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                      Class="moog-mudform-input"
                                                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                      Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
@@ -315,7 +315,7 @@
                                             <MudSelectItem T="string" Value="@wt.ObjectCode">@wt.NameWithSymbol</MudSelectItem>
                                         }
                                     </MudSelect>
-                                    <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                    <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                      Class="moog-mudform-input"
                                                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                      AdornmentText="@_weightUnitSymbol" Adornment="Adornment.End"
@@ -425,7 +425,7 @@
                                                     <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                      Class="moog-mudform-input-square"
                                                                      ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                                     Placeholder="Qty" Format="#,##0.##" Step="0.1"
+                                                                     Placeholder="Value" Format="#,##0.##" Step="0.1"
                                                                      T="double?" @bind-Value="item.Item.SpecValue" For="(() => item.Item.SpecValue)"
                                                                      Style="text-align:right" />
                                                 </EditTemplate>
@@ -443,30 +443,34 @@
                                             </PropertyColumn>
                                             <TemplateColumn Title="Action" Hidden=@IsViewMode Sortable="false" StickyRight="true"
                                                             HeaderClass="moog-muddatagrid-hdr moog-cruc-pg" CellClass="moog-muddatagrid-cell inline-editing"
-                                                            HeaderStyle="max-width: 110px; width:300px"
+                                                            HeaderStyle="white-space:nowrap"
                                                             CellStyle="padding-inline-end:4px; padding-inline-start:4px; padding-top: 2px !important; padding-bottom: 2px !important"
                                                             Context="item">
                                                 <CellTemplate>
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-up"
-                                                                   OnClick="@(() => MoveItemSpecUp(item.Item))" />
-                                                    <MudIconButton Color="Color.Primary" Size="@Size.Small" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-down"
-                                                                   OnClick="@(() => MoveItemSpecDown(item.Item))" />
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-duotone fa-light fa-trash-xmark"
-                                                                   OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="0">
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-up"
+                                                                       OnClick="@(() => MoveItemSpecUp(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-down"
+                                                                       OnClick="@(() => MoveItemSpecDown(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-trash-xmark"
+                                                                       OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    </MudStack>
                                                 </CellTemplate>
                                                 <EditTemplate>
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-up"
-                                                                   OnClick="@(() => MoveItemSpecUp(item.Item))" />
-                                                    <MudIconButton Color="Color.Primary" Size="@Size.Small" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-solid fa-down"
-                                                                   OnClick="@(() => MoveItemSpecDown(item.Item))" />
-                                                    <MudIconButton Size="@Size.Small" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
-                                                                   Icon="fa-duotone fa-light fa-trash-xmark"
-                                                                   OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="0">
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-up"
+                                                                       OnClick="@(() => MoveItemSpecUp(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Primary" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-circle-chevron-down"
+                                                                       OnClick="@(() => MoveItemSpecDown(item.Item))" />
+                                                        <MudIconButton Size="@Size.Medium" Color="Color.Error" Class="moog-muddatagrid-icon-btn"
+                                                                       Icon="fa-duotone fa-light fa-trash-xmark"
+                                                                       OnClick="@(() => RemoveItemSpec(item.Item))" />
+                                                    </MudStack>
                                                 </EditTemplate>
                                             </TemplateColumn>
                                         </Columns>
@@ -517,7 +521,7 @@
                                                             <MudTextField Clearable="true" FullWidth="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                           Class="moog-mudform-input"
                                                                           ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                                          AdornmentIcon="material-symbols-rounded/barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
+                                                                          AdornmentIcon="fa-duotone fa-light fa-rectangle-barcode" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                                           Label="Barcode"
                                                                           @bind-Value="item.Item.Barcode" For="@(() => item.Item.Barcode)" />
                                                         </MudItem>
@@ -557,7 +561,7 @@
                                                             </MudSelect>
                                                         </MudItem>
                                                         <MudItem xs="3">
-                                                            <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                              Class="moog-mudform-input"
                                                                              ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                              Label="Height" T="decimal?" Placeholder="Height"
@@ -565,7 +569,7 @@
                                                                              Step="0.1M" Format="#,##0.##" />
                                                         </MudItem>
                                                         <MudItem xs="3">
-                                                            <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                              Class="moog-mudform-input"
                                                                              ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                              Label="Length" Placeholder="Length" T="decimal?"
@@ -573,7 +577,7 @@
                                                                              Step="0.1M" Format="#,##0.##" />
                                                         </MudItem>
                                                         <MudItem xs="3">
-                                                            <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                              Class="moog-mudform-input"
                                                                              ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                              Label="Width" Placeholder="Width" T="decimal?"
@@ -594,7 +598,7 @@
                                                             </MudSelect>
                                                         </MudItem>
                                                         <MudItem xs="3">
-                                                            <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                              Class="moog-mudform-input"
                                                                              ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                              Label="Weight" Placeholder="Weight" 
@@ -616,25 +620,25 @@
                                                                         <MudComboBoxItem T="string" Value="@curr.Key" Text="@curr.Value">@curr.Value</MudComboBoxItem>
                                                                     }
                                                                 </MudComboBox>
-                                                                <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                                <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                                  Class="moog-mudform-input"
                                                                                  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                                  AdornmentIcon="fa-duotone fa-usd-circle" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                                                  Label="RMP" Step="0.1M" Format="#,##0.##"
                                                                                  @bind-Value="item.Item.RetailUnitPrice" For="(() => CurrentObject.RetailUnitPrice)" T="decimal?" />
-                                                                <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                                <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                                  Class="moog-mudform-input"
                                                                                  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                                  Adornment="Adornment.Start" AdornmentColor="@Color.Primary" AdornmentText="KHR"
                                                                                  Label="RMP (KHR)" Step="1" Format="#,##0"
                                                                                  @bind-Value="item.Item.RetailUnitPriceKhr" For="(() => CurrentObject.RetailUnitPriceKhr)" T="int?" />
-                                                                <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                                <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                                  Class="moog-mudform-input"
                                                                                  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                                  AdornmentIcon="fa-duotone fa-usd-circle" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                                                  Label="WSP" Step="0.1M" Format="#,##0.##"
                                                                                  @bind-Value="item.Item.WholeSaleUnitPrice" For="(() => CurrentObject.WholeSaleUnitPrice)" T="decimal?" />
-                                                                <MudNumericField Clearable="false" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                                <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                                                  Class="moog-mudform-input"
                                                                                  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                                  Adornment="Adornment.Start" AdornmentColor="@Color.Primary" AdornmentText="KHR"
@@ -764,37 +768,61 @@
                             }
                         </MudGrid>
                         <MudPaper MinWidth="500px" MaxWidth="500px" MaxHeight="1000px" MinHeight="500px" Class="pa-2" Elevation="0" Style="background-color: var(--tw-gray-50)" >
-                            <MudCarousel Class="mud-full-width" ShowArrows="false" ShowBullets="true" BulletsPosition="Position.End" EnableSwipeGesture="true" AutoCycle="false" TData="object" Style="min-height:540px">
-                                <BulletTemplate Context="selected">
-                                    <div Class="mud-button-root mud-icon-button mud-icon-button-color-inherit mud-ripple mud-ripple-icon" style="padding:8px">
-                                        <span class="mud-icon-button-label">
-                                            <MudIcon Icon="@(selected ? "fas fa-image" : "far fa-image")" Color=@(selected? Color.Primary: Color.Default) Size="Size.Medium" />
-                                        </span>
-                                    </div>
-                                </BulletTemplate>
-                                <ChildContent>
-                                    @if (_images.Count > 0)
-                                    {
-                                        foreach (AttachedImage img in _images)
-                                        {
-                                            <MudCarouselItem Transition="Transition.Slide" Color="Color.Default">
-                                                <div class="d-flex">
-                                                    <MudImage Src="@img.ImageUrl" Width="500" Elevation="0" />
-                                                </div>
-                                            </MudCarouselItem>
-                                        }
-                                    }
-                                    else
-                                    {
-                                        <MudCarouselItem Transition="Transition.Slide" Color="Color.Default">
-                                            <MudImage Src="\image\no_img_available.jpg" Width="500" Elevation="0" />
-                                        </MudCarouselItem>
-                                    }
-                                </ChildContent>
-                            </MudCarousel>
-                            <MudTooltip Text="Update Images" Arrow="true" Color="Color.Default">
-                                <MudFab StartIcon="fas fa-images" Size="Size.Small" Color="Color.Primary" DropShadow="false" OnClick="OnUpdateImageClicked" />
-                            </MudTooltip>
+                            <MudGrid Spacing="0">
+                                <MudItem xs="12">
+                                    <MudCarousel Class="mud-full-width" ShowArrows="false" ShowBullets="true" BulletsPosition="Position.End" EnableSwipeGesture="true" AutoCycle="false" TData="object" Style="min-height:540px">
+                                        <BulletTemplate Context="selected">
+                                            <div Class="mud-button-root mud-icon-button mud-icon-button-color-inherit mud-ripple mud-ripple-icon" style="padding:8px">
+                                                <span class="mud-icon-button-label">
+                                                    <MudIcon Icon="@(selected ? "fas fa-image" : "far fa-image")" Color=@(selected ? Color.Primary : Color.Default) Size="Size.Medium" />
+                                                </span>
+                                            </div>
+                                        </BulletTemplate>
+                                        <ChildContent>
+                                            @if (_images.Count > 0)
+                                            {
+                                                foreach (AttachedImage img in _images)
+                                                {
+                                                    <MudCarouselItem Transition="Transition.Slide" Color="Color.Default">
+                                                        <div class="d-flex">
+                                                            <MudImage Src="@img.ImageUrl" Width="500" Elevation="0" />
+                                                        </div>
+                                                    </MudCarouselItem>
+                                                }
+                                            }
+                                            else
+                                            {
+                                                <MudCarouselItem Transition="Transition.Slide" Color="Color.Default">
+                                                    <MudImage Src="\image\no_img_available.jpg" Width="500" Elevation="0" />
+                                                </MudCarouselItem>
+                                            }
+                                        </ChildContent>
+                                    </MudCarousel>
+                                </MudItem>
+                                <MudItem xs="12">
+                                    <MudTooltip Text="Update Images" Arrow="true" Color="Color.Default">
+                                        <MudFab StartIcon="fas fa-images" Size="Size.Small" Color="Color.Primary" DropShadow="false" OnClick="OnUpdateImageClicked" />
+                                    </MudTooltip>
+                                </MudItem>
+                                <MudItem xs="12" Class="mt-2">
+                                    <MudTextField Clearable="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                  Class="moog-mudform-input-square"
+                                                  AdornmentIcon="fa-duotone fa-light fa-picture-in-picture" Adornment="Adornment.Start"
+                                                  ClearIcon="fa-regular fa-xmark" IconSize="Size.Small"
+                                                  Placeholder="Thumbnail File Path"
+                                                  @bind-Value="CurrentObject!.ThumbImgPath" For="@(() => CurrentObject!.ThumbImgPath)" />
+                                </MudItem>
+                                <MudItem xs="12" Class="mt-2">
+                                    <MudStack Row=true Spacing="1" Justify="Justify.FlexStart" AlignItems="AlignItems.Center" StretchItems="StretchItems.None">
+                                        <MudText Typo="Typo.body1" Color="Color.Primary">
+                                            @(CurrentObject!.ImageFileName)
+                                        </MudText>
+                                        <MudTooltip Text="Copy Filename">
+                                            <MudIconButton Icon="fa-duotone fa-light fa-copy" Size="Size.Small" Color="Color.Primary" aria-label="copy" OnClick="CopyImageFileName" />
+                                        </MudTooltip>
+                                    </MudStack>
+                                </MudItem>
+                            </MudGrid>
                         </MudPaper>
                     </MudStack>
                 </MudPaper>
@@ -816,7 +844,7 @@
             </MudTabPanel>
             <MudTabPanel Icon="fa-duotone fa-circle-info" Text="Other Info" Class="moog-mudtabpanel" PanelClass="moog-mudtabpanel-panel">
                 <MudPaper Elevation="0" Square="true" Height="100%" Class="moog-mudpaper-cruc-pg-tab-content">
-                    <MudGrid Spacing="3" Class="pa-3">
+                    <MudGrid Spacing="3">
                         <MudItem xs="12" Style="padding:4px 12px; background-color:var(--ssv-pharma-blue-100)">
                             <MudText Typo="Typo.h1" Style="font-size:18px; font-weight:700; color:var(--ssv-pharma-blue)">Supplier</MudText>
                         </MudItem>
@@ -911,7 +939,8 @@
                                                         HeaderStyle="width:300px; max-width:140px" CellStyle=@((IsViewMode || !_canEditSuppliers) ? "text-align:right" : "")
                                                         Context="item">
                                             <EditTemplate>
-                                                <MudNumericField ReadOnly=@IsViewMode Clearable="false" ShrinkLabel="true" Class="moog-form-field" Immediate="true" HideSpinButtons="true"
+                                                <MudNumericField ReadOnly=@IsViewMode Clearable="true" ShrinkLabel="true" Class="moog-form-field" Immediate="true" HideSpinButtons="true"
+                                                                 ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                  AdornmentIcon="material-symbols-rounded/attach_money" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                                  Step="0.1M" Format="#,##0.##"
                                                                  @bind-Value="item.Item.UnitPrice" For="(() => item.Item.UnitPrice)" T="decimal?" />
@@ -922,7 +951,8 @@
                                                         HeaderStyle="width:300px; max-width:140px" CellStyle=@((IsViewMode || !_canEditSuppliers) ? "text-align:right" : "")
                                                         Context="item">
                                             <EditTemplate>
-                                                <MudNumericField ReadOnly=@IsViewMode Clearable="false" ShrinkLabel="true" Class="moog-form-field" Immediate="true" HideSpinButtons="true"
+                                                <MudNumericField ReadOnly=@IsViewMode Clearable="true" ShrinkLabel="true" Class="moog-form-field" Immediate="true" HideSpinButtons="true"
+                                                                 ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                  AdornmentIcon="material-symbols-rounded/attach_money" Adornment="Adornment.Start" AdornmentColor="@Color.Primary"
                                                                  Step="0.1M" Format="#,##0.00"
                                                                  @bind-Value="item.Item.UnitPriceUsd" For="(() => item.Item.UnitPriceUsd)" T="decimal?"
@@ -933,7 +963,8 @@
                                                         HeaderClass="moog-muddatagrid-hdr moog-cruc-pg" CellClass=@("moog-muddatagrid-cell" + ((IsViewMode || !_canEditSuppliers) ? " spacious" : " data-align-top inline-editing"))
                                                         HeaderStyle="width:300px; max-width:180px" Context="item" CellStyle=@((IsViewMode || !_canEditSuppliers) ? "text-align:right" : "")>
                                             <EditTemplate>
-                                                <MudNumericField ReadOnly=@IsViewMode Clearable="false" ShrinkLabel="true" Class="moog-form-field" Immediate="true" HideSpinButtons="true"
+                                                <MudNumericField ReadOnly=@IsViewMode Clearable="true" ShrinkLabel="true" Class="moog-form-field" Immediate="true" HideSpinButtons="true"
+                                                                 ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
                                                                  Step="1" Format="#,##0"
                                                                  @bind-Value="item.Item.UnitPriceKhr" For="(() => item.Item.UnitPriceKhr)" T="int?" />
                                             </EditTemplate>
@@ -1657,6 +1688,20 @@
 
         if (!string.IsNullOrEmpty(CurrentObject!.MfgCountryCode))
             _selectedCountry = _countryList.SingleOrDefault(x => x.ObjectCode == CurrentObject!.MfgCountryCode);
+    }
+
+    private async Task CopyImageFileName()
+    {
+        try
+        {
+            await JsRuntime.InvokeVoidAsync("navigator.clipboard.writeText", CurrentObject!.ImageFileName);
+            Snackbar.Add("File name copied", Severity.Info);
+        }
+        catch (Exception ex)
+        {
+            await JsRuntime.InvokeVoidAsync("console.error", ex.GetFullMessage());
+            Snackbar.Add("Error encountered", Severity.Error);
+        }
     }
     #endregion
 }

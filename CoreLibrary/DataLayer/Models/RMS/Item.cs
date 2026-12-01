@@ -44,10 +44,10 @@ public class Item : AuditObject
     public int? ItemCategoryId { get; set; }
     public string? ItemCategoryCode { get; set; }
 
-    /// <summary>
-    /// base-64 thumbnail image of the item
-    /// </summary>
-    public string? ThumbnailImage { get; set; }
+	/// <summary>
+	/// URL of the thumbnail image of the item. It is used for displaying the item image in the application.
+	/// </summary>
+	public string? ThumbImgPath { get; set; }
     public string? Barcode { get; set; }
     /// <summary>
     /// Universal Product Code
@@ -264,9 +264,34 @@ public class Item : AuditObject
                 return "-";
         }
     }
-    #endregion
 
-    public Item() : base()
+	[Computed, Write(false), ReadOnly(true)]
+	public string ImageFileName
+    {
+        get
+        {
+            StringBuilder sb = new();
+
+            if (!string.IsNullOrEmpty(ObjectName))
+                sb.Append(ObjectName.ToLower().Replace(" ", "-"));
+
+            if (!string.IsNullOrEmpty(Barcode))
+            {
+                if (sb.Length > 0)
+                    sb.Append("-");
+
+				sb.Append(Barcode.Replace(" ", ""));
+			};
+
+            if (sb.Length > 0)
+                sb.Append("_001");
+
+            return sb.ToString();
+		}
+    }
+	#endregion
+
+	public Item() : base()
     {
         Suppliers = [];
         Variations = [];

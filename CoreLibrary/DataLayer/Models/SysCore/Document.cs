@@ -21,28 +21,31 @@ public class Document : AuditObject
 	public static DatabaseObj DatabaseObject => new(SchemaName, MsSqlTableName, PgTableName);
 
 	#region *** DATABASE FIELDS ***
-	public string? ReferenceType { get; set; }
-    public string? ReferenceNumber { get; set; }
+	public string? RefType { get; set; }
+    public string? RefNo { get; set; }
 
-    public int? LinkedObjectId { get; set; }
+    public int? SourceObjectId { get; set; }
     [StringLength(50)]
-    public string? LinkedObjectRecordID { get; set; }
-    public string? LinkedObjectType { get; set; }
+    public string? SourceObjectCode { get; set; }
+    public string? SourceObjectType { get; set; }
 
-    [MaxLength(80)]
+	public string? DocumentTypeId { get; set; }
+	[MaxLength(80)]
     public string? DocumentTypeCode { get; set; }
     public string? LanguageCode { get; set; }
     public string? Filename { get; set; }
-    public string? FileExtension { get; set; }
+    public string? FileExt { get; set; }
     public int? Version { get; set; }
 
-    public byte[]? Content { get; set; }
+    //public byte[]? Content { get; set; }
     public int ContentLength { get; set; }
-    #endregion
+	#endregion
 
-    #region *** LINKED OBJECTS ***
-    #endregion
+	#region *** LINKED OBJECTS ***
+	[Computed, Write(false)]
+	public DocumentType? Type { get; set; }
+	#endregion
 
-    #region *** DYNAMIC PROPERTIES ***
-    #endregion
+	#region *** DYNAMIC PROPERTIES ***
+	#endregion
 }

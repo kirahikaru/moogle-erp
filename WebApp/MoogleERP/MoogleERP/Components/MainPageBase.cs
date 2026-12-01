@@ -133,16 +133,16 @@ public class MainPageBase<T> : ComponentBase, IAsyncDisposable where T : class
 		if (SelectedRowNo == rowNumber)
 		{
 			SelectedRowNo = -1;
-			return string.Empty;
+			return "moog-muddatagrid-row moog-muddatagrid-row-selected";
 		}
 		else if (SelectedObject != null && SelectedObject.Equals(element))
 		{
 			SelectedRowNo = rowNumber;
-			return "moog-mud-datagrid-row moog-muddatagrid-row-selected";
+			return "moog-muddatagrid-row moog-muddatagrid-row-selected";
 		}
 		else
 		{
-			return string.Empty;
+			return "moog-muddatagrid-row";
 		}
 	}
 

@@ -24,10 +24,12 @@ public class PersonInfoDoc : AuditObject
 	public static DatabaseObj DatabaseObject => new(SchemaName, MsSqlTableName, PgTableName);
 
 	#region *** DATABASE FIELDS ***
+	public int SeqNo { get; set; }
 	public int? PersonId { get; set; }
 	public string? PersonCode { get; set; }
 	public int? DocumentTypeId { get; set; }
 	public string? DocumentTypeCode { get; set; }
+	public string? DocTypeName { get; set; }
 
 	public int? DocumentId { get; set; }
 	public string? DocumentCode { get; set; }
@@ -41,7 +43,10 @@ public class PersonInfoDoc : AuditObject
 	[Computed, Write(false)]
 	public Country? IssuingCountry { get; set; }
 
-    [Computed, Write(false)]
+	[Computed, Write(false)]
+	public DropDownListItem? DdliIssuingCountry { get; set; }
+
+	[Computed, Write(false)]
     public DocumentType? DocumentType { get; set; }
 
 	[Computed, Write(false)]

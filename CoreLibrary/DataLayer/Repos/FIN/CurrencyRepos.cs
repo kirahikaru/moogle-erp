@@ -86,6 +86,8 @@ public class CurrencyRepos(IDbContext dbContext) : BaseRepos<Currency>(dbContext
 			}
 		}
 
+        sbSql.LeftJoin($"{Country.MsSqlTable} cty ON cty.IsDeleted=0 AND cty.ObjectCode=t.CountryCode");
+
 		if (excludeIdList != null && excludeIdList.Count != 0)
 		{
 			sbSql.Where("t.Id NOT IN @ExcludeIdList");
@@ -116,12 +118,18 @@ public class CurrencyRepos(IDbContext dbContext) : BaseRepos<Currency>(dbContext
 			param.Add("@PageNo", pgNo);
 			sql = sbSql.AddTemplate(
 				$";WITH pg AS (SELECT Id FROM {DbObject.MsSqlTable} t /**where**/ /**orderby**/ OFFSET @PageSize * (@PageNo - 1) rows FETCH NEXT @PageSize ROW ONLY) " +
-				$"SELECT * FROM {DbObject.MsSqlTable} t WHERE t.Id IN (SELECT Id FROM pg) /**orderby**/").RawSql;
+				$"SELECT * FROM {DbObject.MsSqlTable} t /**leftjoin**/ WHERE t.Id IN (SELECT Id FROM pg) /**orderby**/").RawSql;
 		}
 
 		using var cn = DbContext.DbCxn;
 
-		var dataList = await cn.QueryAsync<Currency>(sql, param);
+        var dataList = await cn.QueryAsync<Currency, Country, Currency>(sql,
+            (obj, cty) =>
+            {
+                obj.Country = cty;
+                return obj;
+
+            }, splitOn: "Id", param: param);
 
 		string sqlCount = sbSql.AddTemplate($"SELECT COUNT(*) FROM {DbObject.MsSqlTable} t /**where**/").RawSql;
 		int dataCount = await cn.ExecuteScalarAsync<int>(sqlCount, param);

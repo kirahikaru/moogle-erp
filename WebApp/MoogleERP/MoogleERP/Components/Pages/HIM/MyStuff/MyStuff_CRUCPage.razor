@@ -33,7 +33,7 @@
                     @if (CRUCMode.Is(CRUDCModes.UPDATE, CRUDCModes.CREATE, CRUDCModes.CLONE) && _nextValidActionList.Any())
                     {
                         <MudMenu Label="Workflow Actions" Class="moog-menu" PopoverClass="moog-menu-popover" ListClass="moog-menu-list" RelativeWidth="DropdownWidth.Adaptive"
-                                 Color="Color.Primary" Variant="Variant.Filled" Size="Size.Small" DropShadow="false" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
+                                 Color="Color.Primary" Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" EndIcon="@Icons.Material.Filled.KeyboardArrowDown">
                             @foreach (string action in _nextValidActionList.Keys)
                             {
                                 <MudMenuItem Label="@_nextValidActionList[action]" Icon="@_actionIconList[action]" Disabled=@IsSaving OnClick="(() => SaveAndTransit(action))" Style="width:100%; color:var(--ssv-pharma-blue)" />
@@ -42,29 +42,29 @@
                     }
                     @if (IsViewMode)
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Default"
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Default"
                                    Disabled=@IsSaving OnClick="Cancel" StartIcon="material-symbols-rounded/close">
                             Close
                         </MudButton>
                     }
                     else if (CRUCMode == CRUDCModes.UPDATE)
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary" StartIcon="material-symbols-rounded/save_as"
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary" StartIcon="material-symbols-rounded/save_as"
                                    Disabled=@IsSaving OnClick="@(() => Save(false))">
                             Save
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary" StartIcon="material-symbols-rounded/save"
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary" StartIcon="material-symbols-rounded/save"
                                    Disabled=@IsSaving OnClick="@(() => Save(true))">
                             Save & Close
                         </MudButton>
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Default" StartIcon="material-symbols-rounded/cancel"
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Default" StartIcon="material-symbols-rounded/cancel"
                                    Disabled=@IsSaving OnClick="Cancel">
                             Cancel
                         </MudButton>
                     }
                     else
                     {
-                        <MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Default" StartIcon="material-symbols-rounded/cancel"
+                        <MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Default" StartIcon="material-symbols-rounded/cancel"
                                    Disabled=@IsSaving OnClick="Cancel">
                             Cancel
                         </MudButton>

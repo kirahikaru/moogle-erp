@@ -8,7 +8,7 @@
 			<MudText Typo="Typo.h4" Color="@Color.Primary">@HeaderTitle</MudText>
 		</MudStack>
         
-		<MudButton Variant="Variant.Filled" Size="Size.Small" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
+		<MudButton Variant="Variant.Filled" Size="Size.Medium" DropShadow="false" Class="moog-mudbutton" Color="Color.Primary"
 				   StartIcon="fa-light fa-plus-circle" OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
 			Add New
 		</MudButton>
@@ -22,7 +22,7 @@
 					  AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
 					  Placeholder="Search text here..."
 					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
-		<MudButton Variant="Variant.Filled" Size="Size.Small" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
+		<MudButton Variant="Variant.Filled" Size="Size.Medium" Color="Color.Primary" DropShadow="false" Class="moog-mudbutton"
 				   StartIcon="fa-light fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
 		<MudSwitchM3 ReadOnly=false Class="moog-mud-switch ml-2" Color="Color.Default"
 					 ThumbIcon="material-symbols-rounded/check" ThumbOffIcon="material-symbols-rounded/close" Size="Size.Small"

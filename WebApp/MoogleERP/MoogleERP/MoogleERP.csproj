@@ -10,12 +10,12 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\CoreLibrary\DataLayer\DataLayer.csproj" />
     <ProjectReference Include="..\MoogleERP.Client\MoogleERP.Client.csproj" />
-    <PackageReference Include="CodeBeam.MudBlazor.Extensions" Version="9.2.0" />
+    <PackageReference Include="CodeBeam.MudBlazor.Extensions" Version="9.14.0" />
     <PackageReference Include="CurrieTechnologies.Razor.SweetAlert2" Version="5.6.0" />
     <PackageReference Include="DeepCloner" Version="0.10.4" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.0" />
-    <PackageReference Include="MudBlazor" Version="9.11.0" />
-    <PackageReference Include="SharpCompress" Version="0.50.9" />
+    <PackageReference Include="MudBlazor" Version="9.14.0" />
+    <PackageReference Include="SharpCompress" Version="0.50.12" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="Toolbelt.Blazor.HotKeys2" Version="6.2.1" />
   </ItemGroup>

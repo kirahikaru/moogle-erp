@@ -6,6 +6,10 @@
     <!IMPORATNT!> This only works when applying on MudBlazor control
 =============================================================================================================================== */
 
+:root {
+    --pruui-muddatagrid-pager-height: 48px;
+}
+
 /*#region MUD OVERWRITE STYLE */
 .mud-dialog-container {
     > .mud-dialog {
@@ -332,8 +336,7 @@
     }
 
     > .mud-nav-link-text {
-        color: var(--pru-color-red);
-
+        color: var(--pru-color-red) !important;
     }
 }
 
@@ -385,7 +388,7 @@
             /* border-right: solid 3px var(--pru-color-red) !important; 
             border-left: solid 1px var(--tw-gray-300);
             */
-            background-color: var(--tw-gray-100) !important;
+            background-color: var(--tw-gray-100);
             
         }
 
@@ -400,7 +403,7 @@
 
     & .active {
         background-color: var(--pru-red-tw-50) !important;
-        border-left: solid 1px var(--pru-color-red);
+        /* border-left: solid 1px var(--pru-color-red); */
         /* border-right: solid 3px var(--pru-color-red); */
 
         &:hover {
@@ -428,13 +431,21 @@
 
 .pruui-mudnavlink-l2-active {
     background-color: var(--pru-red-tw-50);
-    border-left: solid 1px var(--pru-color-red) !important;
+    /* border-left: solid 1px var(--pru-color-red) !important; */
+    &:hover {
+        background-color: var(--pru-red-tw-50) !important;
+        
+        > .mud-nav-link-text {
+            color: var(--pru-color-red);
+        }
+    }
+
     > .mud-primary-text {
         color: var(--pru-color-red) !important;
     }
 
     > .mud-nav-link-text {
-        color: var(--pru-color-red);
+        color: var(--pru-color-red) !important;
     }
 }
 
@@ -2371,8 +2382,8 @@
 /*#region MudDataGrid - Base ================================================================================= */
 .pruui-muddatagrid {
     border-radius: 0px !important;
-    border-bottom: 1.5px solid var(--tw-gray-200);
-    border-right: 1px solid white;
+    /* border-bottom: 1.5px solid var(--tw-gray-200); */
+    /* border-right: 1px solid white; */
 
     & .mud-table-container {
         width: auto !important;
@@ -2437,7 +2448,6 @@
     padding-inline-end: 12px !important;
     /* padding-top:4px !important;
     padding-bottom:4px !important; */
-    padding: 8px 12px 8px 12px !important;
     line-height: 100% !important;
 
     & .mud-menu {
@@ -2493,72 +2503,17 @@
         }
     }
 
-    &.main-pg {
-        /* border-right: 1px solid #FFFFFF !important; */
-        background-color: var(--tw-gray-100) !important;
-        color: var(--tw-gray-600) !important;
-        border-top: 1px solid var(--tw-gray-400);
-        border-bottom: 1px solid var(--tw-gray-400);
-
-        > .column-header {
-            font-weight: 600;
-            letter-spacing: -.5px;
-            font-size: var(--pru-fs-body);
-            
-            > .mud-input-control {
-                > .mud-checkbox {
-                    > .mud-checkbox-false {
-                        > .mud-icon-root {
-                            color:var(--tw-gray-400);
-                        }
-                    }
-
-                    > .mud-checkbox-true {
-                        > .mud-icon-root {
-                            color:var(--pru-color-red);
-                        }
-                    }
+    &.pruui-main-pg {
+        > tr {
+            > th {
+                &.mud-table-cell {
+                    background-color: var(--tw-gray-100) !important;
+                    padding: 12px 16px;
                 }
-            }
-
-            > .column-options {
-                > .sort-direction-icon {
-                    opacity: 1;
-                }
-
-                > .mud-icon-button {
-                    color: var(--tw-gray-400);
-
-                    &:hover {
-                        color: var(--tw-gray-700) !important;
-                    }
-                }
-
-                > .mud-button-root {
-                    color: var(--tw-gray-400);
-                }
-
-                > .mud-menu {
-                    > .mud-icon-button {
-                        color: var(--tw-gray-400);
-                        
-                        &:hover {
-                            color: var(--tw-gray-700) !important;
-                        }
-
-                        > .mud-icon-button-label {
-                            opacity: 1;
-                        }
-                    }
-                    
-                }
-            }
-
-            &:hover {
-                > .column-options {
-                    > .drag-icon-options {
-                        color: transparent;
-                    }
+                > .column-header {
+                    font-size: var(--pru-fs-body);
+                    font-weight: 600;
+                    color: var(--tw-gray-500);
                 }
             }
         }
@@ -2571,6 +2526,15 @@
 
 .pruui-muddatagrid-row {
     background-color: #FFFFFF;
+
+    > td {
+        &.mud-table-cell {
+            &.sticky-right {
+                background-color: #FFFFFF;
+            }
+        }
+    }
+
     &:hover {
         background-color: var(--tw-slate-100) !important;
 
@@ -2594,7 +2558,7 @@
 }
 
 .pruui-muddatagrid-cell {
-    padding: 10px 12px !important;
+    padding: 16px 16px !important;
     line-height: 100% !important;
     border-right: 1px dotted var(--tw-gray-200);
     color: var(--tw-gray-700);
@@ -2637,9 +2601,10 @@
 
 .pruui-muddatagrid-pager {
     height: 28px;
+    padding-right: 16px;
 
     &.mud-table-pagination-toolbar {
-        min-height: 36px;
+        min-height: var(--pruui-muddatagrid-pager-height);
     }
 
     & .mud-icon-button {
@@ -3048,19 +3013,20 @@
 .pruui-mudchip {
     background-color: transparent;
 
-    &.pru-chip-rounded-sqr {
-        /* background-color: transparent; */
-        &.mud-chip {
-            margin: 0px;
-           &.mud-chip-size-small {
-                border-radius: 6px;
+    &.pruui-rnd-rect {
+        border-radius: 6px;
+    }
 
-                > .mud-chip-content {
-                    font-size: var(--pru-fs-body);
-                    font-weight: 600;
-                }
-           }
-        }
+    &.mud-chip-size-small {
+        padding:10px;
+    }
+
+    &.mud-chip-color-warning {
+        background-color: var(--tw-amber-50);
+    }
+
+    &.mud-chip-color-secondary {
+        background-color: var(--pru-red-tw-50);
     }
 }
 
@@ -3132,7 +3098,7 @@
         }
 
         > .mud-icon-size-large {
-            font-size: var(--pru-fs-h6) !important;
+            font-size: var(--pru-fs-xxl) !important;
         }
     }
 }
@@ -3140,7 +3106,7 @@
 
 /*#region MudPaper ========================================================================================== */
 .pruui-mudpaper {
-    border-radius: 10px;
+    border-radius: 12px;
     &.pru-paper-bordered {
         border: solid 1px var(--tw-gray-200);
     }
@@ -3207,3 +3173,111 @@
 }
 /*#endregion MudStepper ======================================================================================= */
 
+/*#region MudAlert ======================================================================================== */
+.pruui-mudalert {
+    background-color: transparent;
+    border-radius: 8px;
+
+    &.mud-dense {
+        font-size: var(--pru-fs-sm); 
+        line-height: 1.2;
+        padding: 0px 10px;
+        > div {
+            > .mud-alert-icon {
+                &.mud-alert-icon-left {
+                        margin-right: 8px;
+                        margin-inline-end: 8px;
+                        margin-inline-start: unset;
+                }
+
+                > .mud-icon-size-medium {
+                    font-size: var(--pru-fs-xl);
+                }
+            }
+        }
+    }
+
+    &.mud-alert-outlined-error {
+        background-color: var(--tw-red-50);
+        border-color: var(--tw-red-500);
+    }
+
+    &.mud-alert-outlined-warning {
+        background-color: var(--tw-yellow-50);
+        border-color: var(--tw-yellow-500);
+    }
+
+    &.mud-alert-outlined-info {
+        background-color: var(--tw-sky-50);
+        border-color: var(--tw-sky-500);
+    }
+
+    > div {
+        > .mud-alert-icon {
+            > .mud-icon-size-medium {
+                font-size: var(--pru-fs-xxl);
+            }
+        }
+    }
+}
+/*#endregion MudAlert ======================================================================================== */
+
+/*#region MudMenu ======================================================================================== */
+.pruui-mudmenu {
+    background-color: transparent;
+}
+
+.pruui-mudmenu-list {
+    background-color: #FFFFFF;
+    padding: 0px;
+
+}
+
+.pruui-mudmenuitem {
+    padding: 10px 16px;
+
+    &:hover {
+        background-color: var(--pru-red-tw-50);
+        
+        > .mud-icon-root {
+            color: var(--pru-red-tw-700);
+        }
+
+        > .mud-menu-item-text {
+            color: var(--pru-red-tw-700);
+        }
+    }
+
+    > .mud-icon-size-medium {
+        font-size: var(--pru-fs-xl);
+    }
+
+    > .mud-menu-item-icon {
+        margin-inline-end: 6px;
+    }
+}
+
+.pruui-mudmenu-popover {
+    background-color: transparent;
+    border-radius: 10px;
+}
+/*#endregion MudMenu ======================================================================================== */
+
+
+/*#region MudBade ======================================================================================== */
+.pruui-mudbadge {
+    background-color: transparent;
+}
+
+.pruui-mudbadge-badge {
+    background-color: green;
+    &.pruui-badge-sm {
+        font-size: var(--pru-fs-xs);
+        height: 18px;
+        padding: 4px 4px;
+        &.mud-badge.mud-badge-top.right.mud-badge-overlap {
+            inset: auto auto calc(100% - 16px) calc(100% - 16px);
+        }
+    }
+}
+/*#endregion MudMenu ======================================================================================== */

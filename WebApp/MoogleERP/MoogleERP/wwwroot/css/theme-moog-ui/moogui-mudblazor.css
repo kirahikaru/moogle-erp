@@ -96,7 +96,7 @@
 
 /*#endregion */
 
-.moog-mudmaincontent {
+.moog-mudmaincontent-mainlayout {
     display: flex;
     flex-direction: column;
     height: calc(100vh - var(--mud-appbar-height));

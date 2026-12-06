@@ -172,13 +172,13 @@
     #region DB UPDATE FUNCTIONS
     protected override async Task ValidatePreSave()
     {
-        InvalidMsgList.Clear();
+        WarningMsgList.Clear();
 
         bool isDuplicated = await Uow.BusinessSectors.IsDuplicateCodeAsync(CurrentObject!.Id, CurrentObject!.ObjectCode!);
 
         if (isDuplicated)
         {
-            InvalidMsgList.Add("ObjectCode_Duplicate", $"Record with ObjectCode='{CurrentObject.ObjectCode}' is already existed.");
+            WarningMsgList.Add("ObjectCode_Duplicate", $"Record with ObjectCode='{CurrentObject.ObjectCode}' is already existed.");
         }
     }
 

@@ -524,16 +524,16 @@
                                               @bind-Value=CurrentObject!.ServerInfo.Remark For="@(() => CurrentObject.ServerInfo.Remark)" OnlyValidateIfDirty="true" />
                             </MudItem>
                         }
-                        @if (CurrentEditContext.GetValidationMessages().Any() || InvalidMsgList.Count > 0)
+                        @if (CurrentEditContext.GetValidationMessages().Any() || WarningMsgList.Count > 0)
                         {
                             <MudItem xs="12" Class="pt-10">
                                 @foreach (string msg in CurrentEditContext.GetValidationMessages())
                                 {
                                     <MudAlert Variant="Variant.Outlined" Severity="Severity.Warning" Dense="true" Icon="fa-slab-press-duo fa-regular fa-triangle-exclamation" Class="pru-alert-validation mt-2">@msg</MudAlert>
                                 }
-                                @foreach (string key in InvalidMsgList.Keys)
+                                @foreach (string key in WarningMsgList.Keys)
                                 {
-                                    <MudAlert Variant="Variant.Outlined" Severity="Severity.Warning" Dense="true" Icon="fa-slab-press-duo fa-regular fa-triangle-exclamation" Class="pru-alert-validation mt-2">@InvalidMsgList[key]</MudAlert>
+                                    <MudAlert Variant="Variant.Outlined" Severity="Severity.Warning" Dense="true" Icon="fa-slab-press-duo fa-regular fa-triangle-exclamation" Class="pru-alert-validation mt-2">@WarningMsgList[key]</MudAlert>
                                 }
                             </MudItem>
                         }
@@ -1484,22 +1484,22 @@
 
     protected override async Task ValidatePreSave()
     {
-        InvalidMsgList.Clear();
+        WarningMsgList.Clear();
 
         bool isDuplicated = await Uow.ITAssets.IsDuplicateCodeAsync(CurrentObject!.Id, CurrentObject!.ObjectCode!);
 
         if (isDuplicated)
         {
-            InvalidMsgList.Add("ObjectCode_Duplicate", $"Asset with ID='{CurrentObject.ObjectCode}' is already existed.");
+            WarningMsgList.Add("ObjectCode_Duplicate", $"Asset with ID='{CurrentObject.ObjectCode}' is already existed.");
         }
 
         if (CurrentObject!.OwnershipTag == OwnershipTags.FUNCTION && string.IsNullOrEmpty(CurrentObject!.CurrentUserFunc))
         {
-            InvalidMsgList.Add("CurrentUserFunc_Required", "Function is required when Ownership Tag is 'Function'.");
+            WarningMsgList.Add("CurrentUserFunc_Required", "Function is required when Ownership Tag is 'Function'.");
         }
         else if (CurrentObject!.OwnershipTag == OwnershipTags.DEPARTMENT && string.IsNullOrEmpty(CurrentObject!.CurrentUserDept))
         {
-            InvalidMsgList.Add("CurrentUserDept_Required", "Department is required when Ownership Tag is 'Department'.");
+            WarningMsgList.Add("CurrentUserDept_Required", "Department is required when Ownership Tag is 'Department'.");
         }
     }
 

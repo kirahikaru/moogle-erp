@@ -65,7 +65,7 @@ public class CRUCDiagBase<T> : ComponentBase
 	protected bool IsSaving { get; set; }
 	protected bool IsInitDone { get; set; }
 	protected int InitCount { get; set; }
-	public Dictionary<string, string> InvalidMsgList { get; set; }
+	public Dictionary<string, string> WarningMsgList { get; set; }
 
 	public RenderFragment DataGridZeroRecordContent = builder =>
 	{
@@ -79,7 +79,7 @@ public class CRUCDiagBase<T> : ComponentBase
 	public CRUCDiagBase()
 	{
 		SystemModulePermissions = [];
-		InvalidMsgList = [];
+		WarningMsgList = [];
 		ModulePermission = new();
 		ObjectDisplayName = typeof(T).GetDisplayName();
 		HeaderTitle = ObjectDisplayName;
@@ -163,7 +163,7 @@ public class CRUCDiagBase<T> : ComponentBase
 
 	protected virtual async Task ValidatePreSave()
 	{
-		InvalidMsgList.Clear();
+		WarningMsgList.Clear();
 		await Task.CompletedTask;
 	}
 
@@ -186,7 +186,7 @@ public class CRUCDiagBase<T> : ComponentBase
 	protected virtual bool CheckAndDisplayPreSaveValidation()
 	{
 		// if there is error don't proceed and show message popup
-		if (InvalidMsgList != null && InvalidMsgList.Count > 0)
+		if (WarningMsgList != null && WarningMsgList.Count > 0)
 		{
 			Snackbar.Add(
 					"Please refer to detailed validation to clear",

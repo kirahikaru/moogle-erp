@@ -1,0 +1,215 @@
+﻿<MudNavMenu Class="pa-4" Color="Color.Inherit" Margin="Margin.Dense" Style="overflow-x:hidden; scrollbar-color: var(--tw-gray-300) transparent; scrollbar-width:auto;">
+    @foreach (MoogMudNavItem navItem in _navMenuItems)
+    {
+        @if (!navItem.IsNavGroup)
+        {
+            <MudNavLink Class="proui-mudnavlink-l1 mt-1" ActiveClass="proui-mudnavlink-l1-active" Href="@navItem.NavRoute" Match="@navItem.Match" IconColor="@navItem.IconColor" Icon="@navItem.Icon" >
+                @navItem.NavLabel
+            </MudNavLink>
+        }
+        else
+        {
+            <MudNavGroup Class="proui-mudnavgroup-l1 mt-1" Expanded="@navItem.IsExpanded" Icon="@navItem.Icon" IconColor="@navItem.IconColor" Title="@navItem.NavLabel" >
+                @foreach (MoogMudNavItem navItemL2 in navItem.ChildNavItems)
+                {
+                    if (!navItemL2.IsNavGroup)
+                    {
+                        <MudNavLink Class="proui-mudnavlink-l2 mt-1" ActiveClass="proui-mudnavlink-l2-active" Href="@navItemL2.NavRoute" Match="@navItemL2.Match" IconColor="@navItemL2.IconColor" Icon="@navItemL2.Icon">
+                            @navItemL2.NavLabel
+                        </MudNavLink>
+                    }
+                    else
+                    {
+                        <MudNavGroup Class="proui-mudnavgroup-l2 mt-1" Expanded="@navItem.IsExpanded" Icon="@navItem.Icon" IconColor="@navItem.IconColor" Title="@navItem.NavLabel" >
+                            @foreach (MoogMudNavItem navItemL3 in navItemL2.ChildNavItems)
+                            {
+                                if (!navItemL3.IsNavGroup)
+                                {
+                                    <MudNavLink Class="proui-mudnavlink-l3 mt-1" ActiveClass="proui-mudnavlink-l3-active" Href="@navItemL3.NavRoute" Match="@navItemL3.Match" IconColor="@navItemL3.IconColor" Icon="@navItemL3.Icon">
+                                        @navItemL3.NavLabel
+                                    </MudNavLink>
+                                }
+                                else
+                                {
+                                    @* NOT IMPLEMENTED - ONLY ALLOW UPTO LEVEL THREE GROUPING *@
+                                    @* <MudNavGroup Class="proui-mudnavgroup-l3 mt-1" Expanded="@navItemL3.IsExpanded" Icon="@navItemL3.Icon" IconColor="@navItemL3.IconColor" Title="@navItemL3.NavLabel">
+                                        @foreach (MoogMudNavItem navItemL4 in navItemL3.ChildNavItems)
+                                        {
+                                            if (!navItemL4.IsNavGroup)
+                                            {
+                                                <MudNavLink Class="proui-mudnavlink-l4 mt-1" ActiveClass="proui-mudnavlink-l4-active" Href="@navItemL4.NavRoute" Match="@navItemL4.Match" IconColor="@navItemL4.IconColor" Icon="@navItemL4.Icon">
+                                                    @navItemL4.NavLabel
+                                                </MudNavLink>
+                                            }
+                                        }
+                                    </MudNavGroup> *@
+                                }
+                            }
+                        </MudNavGroup>
+                    }
+                }
+            </MudNavGroup>
+        }
+    }
+</MudNavMenu>
+
+
+    @code {
+    string themeId = "ProUI";
+
+    private List<MoogMudNavItem> _navMenuItems = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        string themeRoutePrefix = (themeId == "ProUI" ? "/pro" : "");
+        _navMenuItems = [
+            new MoogMudNavItem { NavLabel="Home", NavRoute="/index", Match=NavLinkMatch.All, Icon="fa-duotone fa-light fa-house" },
+            new MoogMudNavItem { NavLabel="Dashboard", NavRoute="/dashboard", Match=NavLinkMatch.All, Icon="fa-duotone fa-light fa-chart-line" },
+            new MoogMudNavItem { NavLabel="Inbox", NavRoute="/inbox", Match=NavLinkMatch.All, Icon="fa-duotone fa-light fa-inbox" },
+            new MoogMudNavItem { NavLabel="Home Inventory", IsNavGroup=true, IsExpanded=true, ChildNavItems = [
+                new MoogMudNavItem { NavLabel="Boardgame", NavRoute=$"{themeRoutePrefix}/him/boardgame", Icon="fa-duotone fa-light fa-game-board" },
+                new MoogMudNavItem { NavLabel="My Stuff", NavRoute=$"{themeRoutePrefix}/him/my-stuff", Icon="fa-duotone fa-light fa-box-heart" },
+                new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-light fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
+                    ChildNavItems = [
+                        new MoogMudNavItem { NavLabel="My Stuff Category", NavRoute=$"{themeRoutePrefix}/him/my-stuff-ctg", Icon="fa-duotone fa-light fa-layer-group" },
+                        new MoogMudNavItem { NavLabel="Merchant", NavRoute=$"{themeRoutePrefix}/him/merchant", Icon="fa-duotone fa-light fa-store" }
+                    ]},
+                ]
+            },
+            new MoogMudNavItem { NavLabel="EVENT MANAGEMENT", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Event", NavRoute=$"{themeRoutePrefix}/ems/event", Icon="fa-duotone fa-light fa-game-board" },
+                    new MoogMudNavItem { NavLabel="Event Type", NavRoute=$"{themeRoutePrefix}/ems/event-type", Icon="fa-duotone fa-light fa-calendar-day" },
+                    new MoogMudNavItem { NavLabel="Invitation", NavRoute=$"{themeRoutePrefix}/ems/event-invit", Icon="fa-duotone fa-light fa-calendar-plus" },
+                    new MoogMudNavItem { NavLabel="Registration", NavRoute=$"{themeRoutePrefix}/ems/event-reg", Icon="fa-duotone fa-light fa-calendar-check" }
+                ] 
+            },
+            new MoogMudNavItem { NavLabel="Library", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Book", NavRoute=$"{themeRoutePrefix}/lib/book", Icon="fa-duotone fa-light fa-book" },
+                    new MoogMudNavItem { NavLabel="Book Purchased History", NavRoute=$"{themeRoutePrefix}/lib/book-purchased-history", Icon="fa-duotone fa-light fa-book" },
+                    new MoogMudNavItem { NavLabel="My Book", NavRoute=$"{themeRoutePrefix}/lib/user-book", Icon="fa-duotone fa-light fa-book" },
+                    new MoogMudNavItem { NavLabel="Registration", NavRoute=$"{themeRoutePrefix}/ems/event-reg", Icon="fa-duotone fa-light fa-calendar-check" },
+                    new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-light fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
+                        ChildNavItems = [
+                            new MoogMudNavItem { NavLabel="Category", NavRoute=$"{themeRoutePrefix}/lib/book-ctg", Icon="fa-duotone fa-light fa-layer-group" },
+                            new MoogMudNavItem { NavLabel="Genre", NavRoute=$"{themeRoutePrefix}/lib/book-genre", Icon="fa-duotone fa-light fa-store" }
+                        ]
+                    },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Healthcare Management", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Patient", NavRoute=$"{themeRoutePrefix}/hms/patient", Icon="fa-duotone fa-light fa-hospital-user" },
+                    new MoogMudNavItem { NavLabel="Doctor", NavRoute=$"{themeRoutePrefix}/hms/doctor", Icon="fa-duotone fa-light fa-user-md" },
+                    new MoogMudNavItem { NavLabel="Appointment", NavRoute=$"{themeRoutePrefix}/hms/med-appt", Icon="fa-duotone fa-light fa-calendar-alt" },
+                    new MoogMudNavItem { NavLabel="Medical Exam", NavRoute=$"{themeRoutePrefix}/hms/med-exam", Icon="fa-duotone fa-light fa-notes-medical" },
+                    new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-light fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
+                        ChildNavItems = [
+                            new MoogMudNavItem { NavLabel="Healthcare Facility", NavRoute=$"{themeRoutePrefix}/hms/healthcare-facility", Icon="fa-duotone fa-light fa-hospital" },
+                            new MoogMudNavItem { NavLabel="Medical Test", NavRoute=$"{themeRoutePrefix}/hms/medical-test", Icon="fa-duotone fa-light fa-book-medical" },
+                            new MoogMudNavItem { NavLabel="Test Type", NavRoute=$"{themeRoutePrefix}/hms/test-type", Icon="fa-duotone fa-light fa-file-medical" },
+                            new MoogMudNavItem { NavLabel="Illness", NavRoute=$"{themeRoutePrefix}/hms/illness", Icon="fa-duotone fa-light fa-disease" },
+                            new MoogMudNavItem { NavLabel="Disease", NavRoute=$"{themeRoutePrefix}/hms/disease", Icon="fa-duotone fa-light fa-disease" }
+                        ]
+                    },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Pharmacy Management", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Medicine", NavRoute=$"{themeRoutePrefix}/pms/medicine", Icon="fa-duotone fa-light fa-pill" },
+                    new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
+                        ChildNavItems = [
+                            new MoogMudNavItem { NavLabel="Medical Composition", NavRoute=$"{themeRoutePrefix}/pms/med-composition", Icon="fa-duotone fa-light fa-mortar-pestle" },
+                        ]
+                    },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Human Resource Management", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Employee", NavRoute=$"{themeRoutePrefix}/pms/medicine", Icon="fa-duotone fa-light fa-id-card-alt" },
+                    // new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
+                    //     ChildNavItems = [
+                    //         new MoogMudNavItem { NavLabel="Medical Composition", NavRoute=$"{themeRoutePrefix}/pms/med-composition", Icon="fa-duotone fa-thin fa-mortar-pestle" },
+                    //     ]
+                    // },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Retail Management", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Item", NavRoute=$"{themeRoutePrefix}/rms/item", Icon="fa-duotone fa-light fa-list-tree" },
+                    new MoogMudNavItem { NavLabel="Inventory (Check-In)", NavRoute=$"{themeRoutePrefix}/rms/inventory-check-in", Icon="fa-duotone fa-light fa-boxes" },
+                    new MoogMudNavItem { NavLabel="Inventory (Check-Out)", NavRoute=$"{themeRoutePrefix}/rms/inventory-check-out", Icon="fa-duotone fa-light fa-boxes" },
+                    new MoogMudNavItem { NavLabel="Customer Purchase Order", NavRoute=$"{themeRoutePrefix}/rms/cust-po", Icon="fa-duotone fa-light fa-shopping-basket" },
+                    new MoogMudNavItem { NavLabel="Customer Purchase Invoice", NavRoute=$"{themeRoutePrefix}/rms/cust-inv", Icon="fa-duotone fa-light fa-file-invoice" },
+                    new MoogMudNavItem { NavLabel="Order", NavRoute=$"{themeRoutePrefix}/rms/order", Icon="fa-duotone fa-light fa-receipt" },
+                    new MoogMudNavItem { NavLabel="Receipt", NavRoute=$"{themeRoutePrefix}/rms/receipt", Icon="fa-duotone fa-light fa-receipt" },
+                    new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-light fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
+                        ChildNavItems = [
+                            new MoogMudNavItem { NavLabel="Item Cateogry", NavRoute=$"{themeRoutePrefix}/rms/item-ctg", Icon="fa-duotone fa-light fa-layer-group" },
+                            new MoogMudNavItem { NavLabel="Delivery Option", NavRoute=$"{themeRoutePrefix}/rms/delivery-option", Icon="fa-duotone fa-light fa-truck-loading" },
+                            new MoogMudNavItem { NavLabel="Supplier", NavRoute=$"{themeRoutePrefix}/rms/suplier", Icon="fa-duotone fa-light fa-warehouse" },
+                        ]
+                    },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Finance", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Bank", NavRoute=$"{themeRoutePrefix}/fin/bank", Icon="fa-duotone fa-light fa-landmark" },
+                    new MoogMudNavItem { NavLabel="Currency", NavRoute=$"{themeRoutePrefix}/fin/currency", Icon="fa-duotone fa-light fa-coins" },
+                    new MoogMudNavItem { NavLabel="Exchange Rate", NavRoute=$"{themeRoutePrefix}/fin/xchg-rate", Icon="fa-duotone fa-light fa-money-bill-transfer" },
+                    new MoogMudNavItem { NavLabel="Customer (Individual)", NavRoute=$"{themeRoutePrefix}/fin/cust-indiv", Icon="fa-duotone fa-light fa-user-friends" },
+                    new MoogMudNavItem { NavLabel="Customer (Entity)", NavRoute=$"{themeRoutePrefix}/fin/cust-busn-entity", Icon="fa-duotone fa-light fa-building" },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Tech Store", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Laptop", NavRoute=$"{themeRoutePrefix}/tsm/laptop", Icon="fa-duotone fa-light fa-laptop" },
+                    new MoogMudNavItem { NavLabel="CPU", NavRoute=$"{themeRoutePrefix}/tsm/cpu", Icon="fa-duotone fa-light fa-microchip" },
+                    new MoogMudNavItem { NavLabel="GPU", NavRoute=$"{themeRoutePrefix}/tsm/gpu", Icon="fa-duotone fa-light fa-microchip" },
+                    new MoogMudNavItem { NavLabel="RAM", NavRoute=$"{themeRoutePrefix}/tsm/ram", Icon="fa-duotone fa-light fa-memory" },
+                    new MoogMudNavItem { NavLabel="HDD", NavRoute=$"{themeRoutePrefix}/tsm/hdd", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="SSD", NavRoute=$"{themeRoutePrefix}/tsm/ssd", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="Router", NavRoute=$"{themeRoutePrefix}/fin/router", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="PSU", NavRoute=$"{themeRoutePrefix}/tsm/psu", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="Monitor", NavRoute=$"{themeRoutePrefix}/tsm/monitor", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="Motherboard", NavRoute=$"{themeRoutePrefix}/tsm/motherboard", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="PC Case", NavRoute=$"{themeRoutePrefix}/tsm/pc-case", Icon="fa-duotone fa-light fa-hdd" },
+                    new MoogMudNavItem { NavLabel="PC Components", NavRoute=$"{themeRoutePrefix}/tsm/pc-comp", Icon="fa-duotone fa-light fa-hdd" },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Base Data Setup", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="Business Entity", NavRoute=$"{themeRoutePrefix}/core/busn-entity", Icon="fa-duotone fa-light fa-building" },
+                    new MoogMudNavItem { NavLabel="Business Sector", NavRoute=$"{themeRoutePrefix}/core/busn-sector", Icon="fa-duotone fa-light fa-building" },
+                    new MoogMudNavItem { NavLabel="Cambodia Address Structure", NavRoute=$"{themeRoutePrefix}/core/kh-cty-struct", Icon="fa-duotone fa-light fa-map-marked-alt" },
+                    new MoogMudNavItem { NavLabel="Cambodia Province", NavRoute=$"{themeRoutePrefix}/core/kh-province", Icon="fa-duotone fa-light fa-map-marked-alt" },
+                    new MoogMudNavItem { NavLabel="Cambodia District", NavRoute=$"{themeRoutePrefix}/core/kh-district", Icon="fa-duotone fa-light fa-map-marked-alt" },
+                    new MoogMudNavItem { NavLabel="Cambodia Commune", NavRoute=$"{themeRoutePrefix}/core/kh-commune", Icon="fa-duotone fa-light fa-map-marked-alt" },
+                    new MoogMudNavItem { NavLabel="Cambodia Village", NavRoute=$"{themeRoutePrefix}/core/village", Icon="fa-duotone fa-light fa-map-marked-alt" },
+                    new MoogMudNavItem { NavLabel="Country", NavRoute=$"{themeRoutePrefix}/core/country", Icon="fa-duotone fa-light fa-globe-asia" },
+                    new MoogMudNavItem { NavLabel="Dropdown Data", NavRoute=$"{themeRoutePrefix}/core/ddl", Icon="fa-duotone fa-light fa-list-dropdown" },
+                    new MoogMudNavItem { NavLabel="Education Qualification", NavRoute=$"{themeRoutePrefix}/core/edu-qual", Icon="fa-duotone fa-light fa-graduation-cap" },
+                    new MoogMudNavItem { NavLabel="Field of Study", NavRoute=$"{themeRoutePrefix}/core/edu-fos", Icon="fa-duotone fa-light fa-book-reader" },
+                    new MoogMudNavItem { NavLabel="Industry", NavRoute=$"{themeRoutePrefix}/core/industry", Icon="fa-duotone fa-light fa-industry" },
+                    new MoogMudNavItem { NavLabel="Location", NavRoute=$"{themeRoutePrefix}/core/location", Icon="fa-duotone fa-light fa-building" },
+                    new MoogMudNavItem { NavLabel="Location Type", NavRoute=$"{themeRoutePrefix}/core/loc-type", Icon="fa-duotone fa-light fa-tags" },
+                    new MoogMudNavItem { NavLabel="Occupation", NavRoute=$"{themeRoutePrefix}/core/occp", Icon="fa-duotone fa-light fa-briefcase" },
+                    new MoogMudNavItem { NavLabel="Occupation Category", NavRoute=$"{themeRoutePrefix}/core/occp-ctg", Icon="fa-duotone fa-light fa-th-large" },
+                    new MoogMudNavItem { NavLabel="Organization Structure", NavRoute=$"{themeRoutePrefix}/core/org-struct", Icon="fa-duotone fa-light fa-address-book" },
+                    new MoogMudNavItem { NavLabel="Organization Structure Type", NavRoute=$"{themeRoutePrefix}/core/org-struct-type", Icon="fa-duotone fa-light fa-address-book" },
+                    new MoogMudNavItem { NavLabel="Person", NavRoute=$"{themeRoutePrefix}/core/person", Icon="fa-duotone fa-light fa-user-friends" },
+                    new MoogMudNavItem { NavLabel="Unit of Measure", NavRoute=$"{themeRoutePrefix}/core/uom", Icon="fa-duotone fa-light fa-ruler-vertical" },
+                ]
+            },
+            new MoogMudNavItem { NavLabel="Access Management", IsNavGroup=true, IsExpanded=true,
+                ChildNavItems = [
+                    new MoogMudNavItem { NavLabel="User", NavRoute=$"{themeRoutePrefix}/core/user", Icon="fa-duotone fa-light fa-user" },
+                    new MoogMudNavItem { NavLabel="Role", NavRoute=$"{themeRoutePrefix}/core/role", Icon="fa-duotone fa-light fa-user-tag" },
+                    new MoogMudNavItem { NavLabel="System Module", NavRoute=$"{themeRoutePrefix}/core/sys-mod", Icon="fa-duotone fa-light fa-user-tag" },
+                    
+                ]
+            },
+        ];
+    }
+}

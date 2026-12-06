@@ -562,16 +562,16 @@
                                     </MudDataGrid>
                                 </MudStack>
                             </MudItem>
-                            @if (CurrentEditContext.GetValidationMessages().Any() || InvalidMsgList.Count > 0)
+                            @if (CurrentEditContext.GetValidationMessages().Any() || WarningMsgList.Count > 0)
                             {
                                 <MudItem xs="12" Class="pt-4">
                                     @foreach (string msg in CurrentEditContext.GetValidationMessages())
                                     {
                                         <MudAlert Variant="Variant.Outlined" Severity="Severity.Warning" Icon="fa-duotone fa-exclamation-circle" Class="moog-alert-validation mt-2">@msg</MudAlert>
                                     }
-                                    @foreach (string key in InvalidMsgList.Keys)
+                                    @foreach (string key in WarningMsgList.Keys)
                                     {
-                                        <MudAlert Variant="Variant.Outlined" Severity="Severity.Warning" Icon="fa-duotone fa-exclamation-circle" Class="moog-alert-validation mt-2">@InvalidMsgList[key]</MudAlert>
+                                        <MudAlert Variant="Variant.Outlined" Severity="Severity.Warning" Icon="fa-duotone fa-exclamation-circle" Class="moog-alert-validation mt-2">@WarningMsgList[key]</MudAlert>
                                     }
                                 </MudItem>
                             }
@@ -1093,13 +1093,13 @@
     #region DB UPDATE FUNCTIONS
     protected override async Task ValidatePreSave()
     {
-        InvalidMsgList.Clear();
+        WarningMsgList.Clear();
 
         bool isDuplicated = await UowPg.Laptops.IsDuplicateCodeAsync(CurrentObject!.Id, CurrentObject!.ObjectCode!);
 
         if (isDuplicated)
         {
-            InvalidMsgList.Add("ObjectCode_Duplicate", $"Record with ObjectCode='{CurrentObject.ObjectCode}' is already existed.");
+            WarningMsgList.Add("ObjectCode_Duplicate", $"Record with ObjectCode='{CurrentObject.ObjectCode}' is already existed.");
         }
     }
 

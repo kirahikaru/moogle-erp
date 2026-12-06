@@ -271,13 +271,13 @@
                             </MudItem>
                         }
                     </MudGrid>
-                    @if (CurrentEditContext.GetValidationMessages().Any() || InvalidMsgList.Count > 0)
+                    @if (CurrentEditContext.GetValidationMessages().Any() || WarningMsgList.Count > 0)
                     {
                         <div class="ml-4 mt-4">
                             <ValidationSummary />
-                            @foreach (string key in InvalidMsgList.Keys)
+                            @foreach (string key in WarningMsgList.Keys)
                             {
-                                <MudAlert Severity="Severity.Warning">@InvalidMsgList[key]</MudAlert>
+                                <MudAlert Severity="Severity.Warning">@WarningMsgList[key]</MudAlert>
                             }
                         </div>
                     }
@@ -613,13 +613,13 @@
 
     protected override async Task ValidatePreSave()
     {
-        InvalidMsgList.Clear();
+        WarningMsgList.Clear();
 
         bool isDuplicated = await Uow.ITAssets.IsDuplicateCodeAsync(CurrentObject!.Id, CurrentObject!.ObjectCode!);
 
         if (isDuplicated)
         {
-            InvalidMsgList.Add("ObjectCode_Duplicate", $"Asset with ID='{CurrentObject.ObjectCode}' is already existed.");
+            WarningMsgList.Add("ObjectCode_Duplicate", $"Asset with ID='{CurrentObject.ObjectCode}' is already existed.");
         }
     }
 

@@ -1,0 +1,205 @@
+﻿@page "/pro/rms/item"
+
+@inherits MainPageBase<Item>
+<PageTitle>@HeaderTitle</PageTitle>
+<MudPaper Class="py-6" Elevation="0" Height="100%" Width="80%" Square="true" Style="background-color:transparent; min-height:0; display:flex; flex-direction:column">
+	<MudPaper Class="proui-mudpaper-hdr-banner" Width="100%" Elevation="0" Outlined="false">
+        <MudStack Row="false" AlignItems="AlignItems.Start" Spacing="1" Style="width:100%">
+            <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.SpaceBetween" Spacing="1" Style="width:100%">
+                <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="1">
+					<MudIcon Icon="fa-duotone fa-list-tree" Color="Color.Primary" Size="Size.Large"></MudIcon>
+                    <MudText Typo="Typo.h3" Color="Color.Primary">@HeaderTitle</MudText>
+                </MudStack>
+                <MudStack Row="true" AlignItems="AlignItems.Center" Justify="Justify.FlexEnd" Spacing="2" aria-label="action button group">
+                    <MudButton Class="proui-mudbutton" DropShadow="false" Variant="Variant.Filled"
+                               StartIcon="fa-light fa-plus" IconSize="Size.Medium" Size="Size.Medium" Color="Color.Primary"
+                               OnClick="@(args => PerformCRUC(CRUDCModes.CREATE))">
+                        Add New
+                    </MudButton>
+                </MudStack>
+            </MudStack>
+            <MudDivider DividerType="DividerType.FullWidth" Class="mt-3 mb-1" Style="border-color:var(--tw-gray-400)" />
+            <MudStack Row="true" AlignItems="AlignItems.Start" Justify="Justify.SpaceBetween" Spacing="1" Style="width:100%" aria-label="Sub-header description">
+                <MudText Typo="Typo.body1" Color="Color.Dark">
+                    Test description below page header title, Such as providing brief description of the module.
+                </MudText>
+            </MudStack>
+        </MudStack>
+	</MudPaper>
+	<MudStack Class="py-4" Row="true">
+		<MudTextField Clearable="true" Immediate="true" ReadOnly="false" Required="false" ShrinkLabel="true" Variant="Variant.Text"
+					  Class="proui-mudform-input"
+					  ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+					  AdornmentIcon="fa-duotone fa-light fa-magnifying-glass" Adornment="Adornment.Start" AdornmentColor="Color.Primary"
+					  Placeholder="Search text here..."
+					  @bind-Value="SearchText" OnKeyDown="OnSearchTextBoxKeyDown" @ref=UITextBoxSearch Disabled=IsSearching />
+		<MudButton Class="proui-mudbutton" DropShadow="false" Color="Color.Primary" Size="Size.Medium" Variant="Variant.Outlined"
+				   StartIcon="fa-light fa-magnifying-glass" OnClick="OnSearchClicked">Search</MudButton>
+		<MudSwitchM3 ReadOnly=false Class="moog-mud-switch ml-2" Color="Color.Default"
+					 ThumbIcon="material-symbols-rounded/check" ThumbOffIcon="material-symbols-rounded/close" Size="Size.Small"
+					 Label=@(_showThumbnail ? "Thumbnail" : "No Thumbnail")
+					 @bind-Value="_showThumbnail" Style=@(_showThumbnail ? "color:#00C853; font-weight:600" : "color:#B0BEC5") />
+	</MudStack>
+	<MudPaper Class="proui-mudpaper proui-paper-bordered" Elevation="0" Height="100%" Style="overflow:hidden">
+		<MudDataGrid Bordered="false" Dense="true" FixedHeader="true" Hover="true" Loading=@IsSearching MultiSelection="false" Square="true" Striped="false"
+					 ColumnResizeMode="ResizeMode.Container" Elevation="0" RowsPerPage="@(_showThumbnail ? 30 : 50)" SortMode="SortMode.Multiple"
+					 Class="proui-muddatagrid" Height="calc(100% - var(--proui-muddatagrid-pager-height))" Style="height:100%"
+					 HeaderClass="proui-muddatagrid-hdr proui-main-pg"
+					 RowClass="proui-muddatagrid-row"
+					 SelectOnRowClick="true" RowClassFunc="SelectedRowClassFunc" 
+					 @bind-SelectedItem=SelectedObject @bind-SelectedItems="SelectedObjects"
+					 @ref="MainDataGrid" ServerData="ServerDataFunc" T="Item">
+			<Columns>
+				<TemplateColumn Title="Logo" 
+								CellStyle="padding:2px !important; padding-inline-start:0px; padding-inline-end:0px" Hidden="!_showThumbnail"
+								Context="rowData">
+					<CellTemplate>
+						<MudImage Src=@(!string.IsNullOrEmpty(rowData.Item.ThumbImgPath) ? rowData.Item.ThumbImgPath : "image/img_not_found.png") Elevation="0" Height="100" Width="100" FallbackSrc="image/img_not_found.png" />
+					</CellTemplate>
+				</TemplateColumn>
+				<PropertyColumn Title="Name" Property="x => x.ObjectName" Editable="false" Filterable="false" Resizable="true" Sortable="false" />
+				<PropertyColumn Title="Name (Khmer)" Property="x => x.ObjectNameKh" Editable="false" Filterable="false" Resizable="true" Sortable="false"
+								CellClass="hanuman-regular"
+								HeaderStyle="white-space:nowrap" />
+				<PropertyColumn Title="Barcode" Property="x => x.Barcode" Editable="false" Filterable="false" Resizable="true" Sortable="false"
+								CellClass="proui-font-mono" />
+				<TemplateColumn Title="Category"  HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap"
+                                Context="rowData">
+                    <CellTemplate>
+                        <span>@(rowData.Item.Category != null ? rowData.Item.Category.ObjectName : "-")</span>
+                    </CellTemplate>
+                </TemplateColumn>
+                <PropertyColumn Title="Brand" Property="x => x.Brand" Editable="false" Filterable="false" Resizable="true" Sortable="false" />
+                <PropertyColumn Title="Model" Property="x => x.Model" Editable="false" Filterable="false" Resizable="true" Sortable="false"
+                                CellStyle="white-space:nowrap" />
+                <TemplateColumn Title="Made In" Editable="false" Filterable="false" Resizable="true" Sortable="false"
+                                Context="rowData">
+                    <CellTemplate>
+                        @if (rowData.Item.ManufacturedCountry != null && !string.IsNullOrEmpty(rowData.Item.ManufacturedCountry.FlagIconPath))
+                        {
+                            <MudStack Row=true AlignItems="AlignItems.Center" Justify="Justify.FlexStart" Spacing="1">
+                                <MudImage Src=@(rowData.Item.ManufacturedCountry!.FlagIconPath!) Height="12" />
+                                <MudText Typo="Typo.body1">@rowData.Item.ManufacturedCountry.ObjectName</MudText>
+                            </MudStack>
+                        }
+                    </CellTemplate>
+				</TemplateColumn>
+				<PropertyColumn Title="RMP" Property="x => x.RetailUnitPriceText" Editable="false" Filterable="false" Resizable="true" Sortable="false"
+								HeaderStyle="white-space:nowrap" CellStyle="white-space:nowrap; text-align:right" />
+				<PropertyColumn Title="WSP" Property="x => x.WholeSaleUnitPriceText" Editable="false" Filterable="false" Resizable="true" Sortable="false"
+								CellStyle="text-align:right" />
+				<PropertyColumn Title="ID" Property="x => x.ObjectCode" Sortable="false" Filterable="true"
+								CellClass="proui-font-mono" />
+				<TemplateColumn Title="Action" Editable="false" Filterable="false" Resizable="true" Sortable="false" StickyRight="true"
+								HeaderStyle="width:300px; max-width:120px" CellStyle="padding: 0px 10px !important;">
+					<CellTemplate>
+						<MudStack Row="true" Spacing="0">
+							<MudIconButton Class="proui-mudiconbutton" Size="Size.Small" Color="Color.Primary" DropShadow="false"
+										   Icon="fa-duotone fa-light fa-edit"
+										   OnClick="@(args => PerformCRUC(CRUDCModes.UPDATE, context.Item.Id))" />
+							<MudIconButton Size="Size.Small" Color="Color.Success" Class="proui-mudiconbutton"
+										   Icon="fa-duotone fa-light fa-clone-plus"
+										   OnClick="@(args => PerformCRUC(CRUDCModes.CLONE, context.Item.Id))" />
+							<MudIconButton Class="proui-mudiconbutton" Size="Size.Small" Color="Color.Info"
+										   Icon="fa-duotone fa-light fa-eye"
+										   OnClick="@(args => PerformCRUC(CRUDCModes.READ, context.Item.Id))" />
+							<MudIconButton Class="proui-mudiconbutton" Size="Size.Small" Color="Color.Error"
+										   Icon="fa-duotone fa-light fa-trash-xmark"
+										   OnClick="@(args => DeleteRecord(context.Item))" />
+						</MudStack>
+					</CellTemplate>
+				</TemplateColumn>
+			</Columns>
+			<PagerContent>
+				<MudDataGridPager T="Item" Class="proui-muddatagrid-pager" PageSizeOptions="new[] { 10, 20, 30, 50, 80, 100 }" />
+			</PagerContent>
+		</MudDataGrid>
+	</MudPaper>
+</MudPaper>
+@code {
+	#region UI VARIABLES
+    bool _showThumbnail = false;
+	#endregion
+
+	#region PAGE LIFECYCLE FUNCTIONS
+	public override Task SetParametersAsync(ParameterView parameters)
+	{
+		UrlPrefix = "/pro/rms/item";
+		SearchParamName = "itemSearchParam";
+		return base.SetParametersAsync(parameters);
+	}
+
+	protected override async Task OnInitializedAsync()
+	{
+		await Task.CompletedTask;
+	}
+	#endregion
+
+	#region UI FUNCTIONS
+	#endregion
+
+	#region UI BASE FUNCTIONS
+	protected override async Task<GridData<Item>> ServerDataFunc(GridState<Item> gridState, CancellationToken token)
+	{
+		if (IsSearching) return new GridData<Item>
+		{
+			Items = [],
+			TotalItems = 0
+		};
+
+		try
+		{
+			IsSearching = true;
+			int totalItemCount = 0;
+			//if (gridState.SortDefinitions.Count > 0)
+			//{
+			//	var firstSort = gridState.SortDefinitions.First();
+			//	result = firstSort.Descending
+			//		? result.OrderByDescending(firstSort.SortFunc).ToList()
+			//		: result.OrderBy(firstSort.SortFunc).ToList();
+			//}
+
+			if (gridState.FilterDefinitions.Any())
+			{
+				//var filterFunctions = gridState.FilterDefinitions.Select(x => x.GenerateFilterFunction());
+				//result = result
+				//	.Where(x => filterFunctions.All(f => f(x)))
+				//	.ToList();
+			}
+			else
+			{
+				var result = await Uow.Items.SearchNewAsync(PageSize, MainDataGrid.CurrentPage + 1, SearchText);
+				MainDataList = result.Value;
+				totalItemCount = result.Key;
+			}
+
+			//var totalNumberOfFilteredItems = result.Count;
+
+			//result = result
+			//	.Skip(gridState.StartIndex)
+			//	.Take(gridState.Count)
+			//	.ToList();
+
+			return new GridData<Item>
+			{
+				Items = MainDataList,
+				TotalItems = totalItemCount
+			};
+		}
+		catch (Exception ex)
+		{
+			await JsRuntime.InvokeVoidAsync("console.error", ex.GetFullMessage());
+
+			return new GridData<Item>
+			{
+				Items = [],
+				TotalItems = 0
+			};
+		}
+		finally
+		{
+			IsSearching = false;
+		}
+	}
+    #endregion
+}

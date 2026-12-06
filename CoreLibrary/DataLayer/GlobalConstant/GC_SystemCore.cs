@@ -1,6 +1,4 @@
-﻿using Microsoft.IdentityModel.Tokens;
-
-namespace DataLayer.GlobalConstant;
+﻿namespace DataLayer.GlobalConstant;
 // public static class DocumentTypeCode {
 //        public const string PROFILE = "PROFILE";
 //        public const string PROVINCE = "PROVINCE";

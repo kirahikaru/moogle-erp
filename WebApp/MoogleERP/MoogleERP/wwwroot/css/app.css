@@ -26,7 +26,9 @@
     font-feature-settings: 'liga' 1, 'calt' 1; /* fix for Chrome */
     --base-font-family: 'Inter', sans-serif;
     --moog-cruc-pg-status-bar-height: 32px;
-
+    --vic-primary: #009EF7;
+    --vic-priamry-active: #0095e8;
+    --vic-success-active: #47be7d;
     --moog-fs-display: 2rem;      /* 32px */
     --moog-fs-h1: 1.5rem;         /* 24px */
     --moog-fs-h2: 1.25rem;        /* 20px */
@@ -40,6 +42,22 @@
     --moog-fs-xs: 0.625rem;    /* 10px */
     --moog-fs-xxs: 0.5rem;    /* 8px */
     --moog-fs-code: 0.8125rem;    /* 13px */
+
+    /*Font Sizes*/
+    --proui-fs-h1: 3rem; /* 48px */
+    --proui-fs-h2: 2.5rem; /* 40px */
+    --proui-fs-h3: 2.25rem; /* 36px */
+    --proui-fs-h4: 2rem; /* 32px */
+    --proui-fs-h5: 1.75rem; /* 28px */
+    --proui-fs-h6: 1.5rem; /* 24px */
+    --proui-fs-xxxl: 1.375rem; /* 22px */
+    --proui-fs-xxl: 1.25rem; /* 20px */
+    --proui-fs-xl: 1.125rem; /* 18px */
+    --proui-fs-lg: 1rem; /* 16px */
+    --proui-fs-body: 0.875rem; /* 14px - Secondary text, table cells, dense UI, form labels */
+    --proui-fs-sm: 0.75rem; /* 12px - Captions, footnotes, badges (use as the minimum) */
+    --proui-fs-xs: 0.625rem; /* 10px - Captions, footnotes, badges (use as the minimum) */
+    --proui-fs-xxs: 0.5rem; /* 8px - Captions, footnotes, badges (use as the minimum) */
 
     --ssv-pharma-blue: #0B83CD;
     --ssv-pharma-blue-50: #F1F8FE;
@@ -58,14 +76,124 @@
     --moog-font-base-en: 'Inter', 'Inter Fallback', sans-serif;
     --vic-kh-font-size-base: 12pt;
     --vic-kh-font-base: "Koh Santepheap", sans-serif;
-    /*PRUDENTIAL THEME COLORS */
-    --pru-red: #ED1B2E;
-    --pru-light-grey: #F7F7F7;
-    --pru-grey: #E5EAEF;
-    --pru-dark: #1F1F1F;
-    --vic-primary: #009EF7;
-    --vic-priamry-active: #0095e8;
-    --vic-success-active: #47be7d;
+    /*#region PRUDENTIAL THEME COLORS */
+    
+
+    --pru-btn-height-sm: 30px;
+    --pru-btn-height-md: 36px;
+    --pru-btn-height-lg: 42px;
+    --pru-input-height-md: 38px;
+    --pru-btn-radius: 8px;
+    --pru-input-radius: 8px;
+
+    --pru-color-red: #ED1B2E;
+    --pru-color-gray: #68737A;
+    --pru-color-elite-gold: #A18B6B;
+    --pru-color-elite-gold-tw-50:#f6f4f0;
+    --pru-color-elite-gold-tw-100:#e8e3da;
+    --pru-color-elite-gold-tw-200:#d3c9b8;
+    --pru-color-elite-gold-tw-300:#b9a990;
+    --pru-color-elite-gold-tw-400:#a18b6b;
+    --pru-color-elite-gold-tw-500:#917b5d;
+    --pru-color-elite-gold-tw-600:#7a644d;
+    --pru-color-elite-gold-tw-700:#614e3f;
+    --pru-color-elite-gold-tw-800:#534338;
+    --pru-color-elite-gold-tw-900:#483b34;
+    --pru-color-elite-gold-tw-950:#281f1b;
+    --pru-color-gray-tw-50: #f9fbfb;
+    --pru-color-gray-tw-100: #f3f5f6;
+    --pru-color-gray-tw-200: #e5e9eb;
+    --pru-color-gray-tw-300: #d2d7da;
+    --pru-color-gray-tw-400: #9da8ae;
+    --pru-color-gray-tw-500: #68737a;
+    --pru-color-gray-tw-600: #4c5b62;
+    --pru-color-gray-tw-700: #384850;
+    --pru-color-gray-tw-800: #202f36;
+    --pru-color-gray-tw-900: #121e26;
+    --pru-color-gray-tw-950: #040b11;
+    --pru-color-drak-gray: #373A36;
+    --pru-color-cool-gray: #D9E1E2;
+    --pru-color-pink: #FF8DA1;
+    --pru-color-orange: #FF5C39;
+    --pru-color-yellow: #FFC56E;
+    --pru-color-biege: #D9B48F;
+    --pru-color-turqoise: #78D5E1;
+    --pru-color-emerald: #9BE198;
+    --pru-color-young-genz: #AB92E1;
+    --pru-color-hnw-burgundy: #9b2743;
+    --pru-color-hnw-mauve: #DC8699;
+    --pru-color-blue-gray: #B9D3DC;
+    --pru-color-slate-gray: #BBC7D6;
+
+    --pru-red-tw-50: #FFF1F2;
+    --pru-red-tw-100: #FFDFE2;
+    --pru-red-tw-200: #FFC5CA;
+    --pru-red-tw-300: #FF9DA6;
+    --pru-red-tw-400: #FF6573;
+    --pru-red-tw-500: #FF3446;
+    --pru-red-tw-600: #ED1B2E;
+    --pru-red-tw-700: #C70E1F;
+    --pru-red-tw-800: #A4101D;
+    --pru-red-tw-900: #88141E;
+    --pru-red-tw-950: #4A050B;
+    --pru-red-lighter: #FBD1D5;
+    --pru-red-light: #F8A4AB;
+    --pru-red-dark: #F47682;
+    --pru-red-darker: #B80E1E;
+    --pru-red-darkest: #7A0A14;
+    --pru-gray-default: #687379;
+    --pru-gray-lighter: #E0E3E5;
+    --pru-gray-light: #C2C7CA;
+    --pru-gray-dark: #A3ABB0;
+    --pru-gray-darker: #4E565B;
+    --pru-gray-darkest: #343A3C;
+    --pru-gray-tw-50: #F5F6F6;
+    --pru-gray-tw-100: #E5E7E8;
+    --pru-gray-tw-200: #CDD2D4;
+    --pru-gray-tw-300: #AAB2B6;
+    --pru-gray-tw-400: #808B90;
+    --pru-gray-tw-500: #687379;
+    --pru-gray-tw-600: #565E64;
+    --pru-gray-tw-700: #4A5054;
+    --pru-gray-tw-800: #414549;
+    --pru-gray-tw-900: #393D40;
+    --pru-gray-tw-950: #242628;
+    --pru-cyan-default: #5CB8B2;
+    --pru-cyan-tw-50: #F3FAF9;
+    --pru-cyan-tw-100: #D6F1EE;
+    --pru-cyan-tw-200: #ACE3DB;
+    --pru-cyan-tw-300: #7ACEC6;
+    --pru-cyan-tw-400: #5CB8B2;
+    --pru-cyan-tw-500: #359792;
+    --pru-cyan-tw-600: #287977;
+    --pru-cyan-tw-700: #246160;
+    --pru-cyan-tw-800: #214E4E;
+    --pru-cyan-tw-900: #1F4242;
+    --pru-dark-gray-default: #687379;
+    --pru-dark-gray-lighter: #E0E3E5;
+    --pru-dark-gray-light: #C2C7CA;
+    --pru-dark-gray-dark: #A3ABB0;
+    --pru-dark-gray-darker: #4E565B;
+    --pru-dark-gray-darkest: #343A3C;
+    --pru-navy-default: #1B365D;
+    --pru-navy-lighter: #C3D4ED;
+    --pru-navy-light: #86A9DC;
+    --pru-navy-dark: #4A7ECA;
+    --pru-navy-darker: #142846;
+    --pru-navy-darkest: #1B365D;
+    --pru-yellow-default: #F2C737;
+    --pru-yellow-lighter: #FCF4D7;
+    --pru-yellow-light: #FAE9AF;
+    --pru-yellow-dark: #F7DD87;
+    --pru-yellow-darker: #D1A40E;
+    --pru-yellow-darkest: #8B6D09;
+    --pru-yellow-default: #F2C737;
+    --pru-yellow-lighter: #FCF4D7;
+    --pru-yellow-light: #FAE9AF;
+    --pru-yellow-dark: #F7DD87;
+    --pru-yellow-darker: #D1A40E;
+    --pru-yellow-darkest: #8B6D09;
+    /*#endregion */
     /*#region METRONIC THEME COLORS */
     --metronic-warning-light: #FFF8DD;
     --metronic-warning: #FFC700;

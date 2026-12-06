@@ -77,14 +77,14 @@ public class CRUCPageBase<T> : ComponentBase, IAsyncDisposable
     public string? UrlPrefix { get; set; }
 	protected bool IsSaving { get; set; }
 	protected int InitCount { get; set; }
-	public Dictionary<string, string> InvalidMsgList { get; set; }
+	public Dictionary<string, string> WarningMsgList { get; set; }
 
 	public string AuditTrailUser => LoggedInUser != null ? LoggedInUser.UserNameAndUserID : "Public";
 
 	public CRUCPageBase()
 	{
 		SystemModulePermissions = [];
-		InvalidMsgList = [];
+		WarningMsgList = [];
 		ModulePermission = new();
 		ObjectDisplayName = typeof(T).GetDisplayName();
 		MudValidationErrors = [];
@@ -176,7 +176,7 @@ public class CRUCPageBase<T> : ComponentBase, IAsyncDisposable
 
     protected virtual async Task ValidatePreSave()
 	{
-		InvalidMsgList.Clear();
+		WarningMsgList.Clear();
 		await Task.CompletedTask;
 	}
 
@@ -199,7 +199,7 @@ public class CRUCPageBase<T> : ComponentBase, IAsyncDisposable
 	protected virtual bool CheckAndDisplayPreSaveValidation()
 	{
 		// if there is error don't proceed and show message popup
-		if (InvalidMsgList != null && InvalidMsgList.Count > 0)
+		if (WarningMsgList != null && WarningMsgList.Count > 0)
 		{
 			Snackbar.Add(
 					"Please refer to detailed validation to clear",

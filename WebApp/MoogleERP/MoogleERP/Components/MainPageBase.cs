@@ -43,7 +43,7 @@ public class MainPageBase<T> : ComponentBase, IAsyncDisposable where T : class
 
 	public string? UrlPrefix { get; set; }
 	public List<BreadcrumbItem> NavPathItems { get; set; }
-	public Dictionary<string, string> InvalidMsgList { get; set; }
+	public Dictionary<string, string> WarningMsgList { get; set; }
 
 	public int PageSize { get; set; }
 	public MudDataGrid<T> MainDataGrid { get; set; }
@@ -54,7 +54,7 @@ public class MainPageBase<T> : ComponentBase, IAsyncDisposable where T : class
 		builder.CloseElement();
 	};
 	public T? SelectedObject { get; set; }
-	public IList<T> SelectedObjects { get; set; }
+	public HashSet<T> SelectedObjects { get; set; }
 	public IEnumerable<T> MainDataList { get; set; }
 	public MudTextField<string>? UITextBoxSearch { get; set; }
 	protected HotKeysContext? CurrentHotKeyContext { get; set; }
@@ -76,7 +76,7 @@ public class MainPageBase<T> : ComponentBase, IAsyncDisposable where T : class
 		ObjectDisplayName = typeof(T).GetDisplayName();
 		HeaderTitle = ObjectDisplayName;
 		NavPathItems = [];
-		InvalidMsgList = [];
+		WarningMsgList = [];
 		MainDataGrid = new MudDataGrid<T>();
 		MainDataList = [];
 		SelectedObjects = [];
@@ -133,16 +133,19 @@ public class MainPageBase<T> : ComponentBase, IAsyncDisposable where T : class
 		if (SelectedRowNo == rowNumber)
 		{
 			SelectedRowNo = -1;
-			return "moog-muddatagrid-row moog-muddatagrid-row-selected";
+			return "selected";
+			//return "moog-muddatagrid-row moog-muddatagrid-row-selected";
 		}
 		else if (SelectedObject != null && SelectedObject.Equals(element))
 		{
 			SelectedRowNo = rowNumber;
-			return "moog-muddatagrid-row moog-muddatagrid-row-selected";
+			return "selected";
+			//return "moog-muddatagrid-row moog-muddatagrid-row-selected";
 		}
 		else
 		{
-			return "moog-muddatagrid-row";
+			//return "moog-muddatagrid-row";
+			return "";
 		}
 	}
 

@@ -64,7 +64,9 @@ public class CRUCPageBase<T> : ComponentBase
 	protected bool IsSaving { get; set; }
 	protected bool IsInitDone { get; set; }
 	protected int InitCount { get; set; }
-	public Dictionary<string, string> InvalidMsgList { get; set; }
+	public Dictionary<string, string> WarningMsgList { get; set; }
+	public Dictionary<string, string> ErrorMsgList { get; set; }
+	public Dictionary<string, string> InfoMsgList { get; set; }
 
 	public RenderFragment DataGridZeroRecordContent = builder =>
 	{
@@ -78,7 +80,9 @@ public class CRUCPageBase<T> : ComponentBase
 	public CRUCPageBase()
 	{
 		SystemModulePermissions = [];
-		InvalidMsgList = [];
+		WarningMsgList = [];
+		ErrorMsgList = [];
+		InfoMsgList = [];
 		ModulePermission = new();
 		ObjectDisplayName = typeof(T).GetDisplayName();
 		HeaderTitle = ObjectDisplayName;
@@ -129,7 +133,7 @@ public class CRUCPageBase<T> : ComponentBase
 
 				if (closeAfterSave)
 				{
-					NavMngr.NavigateTo($"{UrlPrefix}/main");
+					NavMngr.NavigateTo(UrlPrefix!);
 				}
 				else
 				{
@@ -160,7 +164,7 @@ public class CRUCPageBase<T> : ComponentBase
 
 	protected virtual async Task ValidatePreSave()
 	{
-		InvalidMsgList.Clear();
+		WarningMsgList.Clear();
 		await Task.CompletedTask;
 	}
 
@@ -183,7 +187,7 @@ public class CRUCPageBase<T> : ComponentBase
 	protected virtual bool CheckAndDisplayPreSaveValidation()
 	{
 		// if there is error don't proceed and show message popup
-		if (InvalidMsgList != null && InvalidMsgList.Count > 0)
+		if (WarningMsgList != null && WarningMsgList.Count > 0)
 		{
 			Snackbar.Add(
 					"Please refer to detailed validation to clear",
@@ -216,6 +220,6 @@ public class CRUCPageBase<T> : ComponentBase
 
 	public virtual void Cancel()
 	{
-		NavMngr.NavigateTo($"{UrlPrefix}/main");
+		NavMngr.NavigateTo(UrlPrefix!);
 	}
 }

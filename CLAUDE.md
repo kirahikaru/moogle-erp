@@ -21,6 +21,8 @@ dotnet build MoogleKhErp.sln
 ```
 CoreLibrary/DataLayer/        # Shared data access layer (used by all web apps)
 WebApp/MoogleERP/             # Main ERP — Blazor Server host + WebAssembly client
+WebApp/MoogleERP/MoogleERP    # Moogle ERP App - Blazor Server Side
+WebApp/MoogleERP/MoogleERP/Components/Pages     # Moogle ERP App - All Blazor Front-end UI Pages
 WebApp/PruIT_CMDB_ITSM/       # IT CMDB/ITSM app — same pattern as MoogleERP
 MauiApp/MoogleMAUI/           # Cross-platform mobile app (.NET MAUI)
 ```

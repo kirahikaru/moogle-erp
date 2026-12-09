@@ -15,7 +15,6 @@
     <PackageReference Include="DeepCloner" Version="0.10.4" />
     <PackageReference Include="Microsoft.AspNetCore.Components.WebAssembly.Server" Version="11.0.0" />
     <PackageReference Include="MudBlazor" Version="9.14.0" />
-    <PackageReference Include="SharpCompress" Version="0.50.12" />
     <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.0" />
     <PackageReference Include="Toolbelt.Blazor.HotKeys2" Version="6.2.1" />
   </ItemGroup>

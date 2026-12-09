@@ -1,0 +1,74 @@
+﻿@using DataLayer.Repos
+
+@inject IUowMoogleKhErp Uow;
+
+<MudStack Class="@WrappingStackClass" Style="@WrappingStackStyle">
+    @if (UIValidationMsgList != null && UIValidationMsgList.Count > 0)
+    {
+        @foreach (string key in UIValidationMsgList.Keys)
+        {
+            <MudAlert Class="proui-mudalert" Elevation="0" Dense="true" Severity="Severity.Error" ShowCloseIcon="false" Square="@Square" Variant="@Variant" Icon=@(ShowIcon ? "fa-duotone fa-light fa-exclamation-triangle" : null)>
+                @UIValidationMsgList[key]
+            </MudAlert>
+        }
+
+        @foreach (string key in WarningMsgList.Keys)
+        {
+            <MudAlert Class="proui-mudalert" Elevation="0" Dense="true" Severity="Severity.Warning" ShowCloseIcon="false" Square="@Square" Variant="@Variant" Icon=@(ShowIcon ? "fa-duotone fa-light fa-exclamation-triangle" : null)>
+                @WarningMsgList[key]
+            </MudAlert>
+        }
+
+        @foreach (string key in InfoMsgList.Keys)
+        {
+            <MudAlert Class="proui-mudalert" Elevation="0" Dense="true" Severity="Severity.Info" ShowCloseIcon="false" Square="@Square" Variant="@Variant" Icon=@(ShowIcon ? "fa-duotone fa-light fa-circle-info" : null)>
+                @InfoMsgList[key]
+            </MudAlert>
+        }
+
+        @foreach (string key in ErrorMsgList.Keys)
+        {
+            <MudAlert Class="proui-mudalert" Elevation="0" Dense="true" Severity="Severity.Error" ShowCloseIcon="false" Square="@Square" Variant="@Variant" Icon=@(ShowIcon ? "fa-duotone fa-light fa-octagon-xmark" : null)>
+                @ErrorMsgList[key]
+            </MudAlert>
+        }
+    })
+</MudStack>
+
+@code {
+    #region CONTROL PARAMS
+    [Parameter]
+    public Dictionary<string, string> UIValidationMsgList { get; set; } = [];
+
+    [Parameter]
+    public Dictionary<string, string> WarningMsgList { get; set; } = [];
+
+    [Parameter]
+    public Dictionary<string, string> InfoMsgList { get; set; } = [];
+
+    [Parameter]
+    public Dictionary<string, string> ErrorMsgList { get; set; } = [];
+
+    [Parameter]
+    public string WrappingStackClass { get; set; } = "mt-4 mt-7";
+
+    [Parameter]
+    public string WrappingStackStyle { get; set; } = "max-height: 500px; overflow-y: auto;";
+
+    [Parameter]
+    public Variant Variant { get; set; } = Variant.Outlined;
+
+    [Parameter]
+    public bool ShowIcon { get; set; } = true;
+
+    [Parameter]
+    public bool Square { get; set; } = false;
+    #endregion
+
+    #region UI PARAM
+    
+    #endregion
+    
+    #region UI FUNCTIONS
+    #endregion
+}

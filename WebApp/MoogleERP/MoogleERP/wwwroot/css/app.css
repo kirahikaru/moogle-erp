@@ -490,6 +490,11 @@ html, body {
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11', 'liga' 1, 'calt' 1; /* fix for Chrome */
 }
 
+* {
+    scrollbar-color: var(--tw-gray-300) var(--tw-gray-50) !important; 
+    scrollbar-width: auto !important;
+}
+
 .moog-font-mono {
     font-family: "Google Sans Code", monospace !important;
     font-optical-sizing: auto  !important;

@@ -171,7 +171,7 @@
                                                           @bind-Value="CurrentObject!.MPN" For="@(() => CurrentObject!.MPN)" />
                                             <MudTooltip Text="An MPN, or manufacturer part number is a manufacturer-assigned, unique, alphanumeric value that is used to identify a product among other products from the same manufacturer."
                                                         Placement="Placement.Bottom" Arrow="true" Style="width:200px; max-width:100px" ShowOnClick="true" ShowOnHover="false" ShowOnFocus="false">
-                                                <MudIcon Icon="material-symbols-rounded/info" Size="Size.Small" Color="Color.Primary" />
+                                                <MudIcon Icon="fa-duotone fa-light fa-circle-question" Size="Size.Small" Color="Color.Surface" Style="color: var(--tw-gray-400)" />
                                             </MudTooltip>
                                         </MudStack>
                                     </MudItem>
@@ -185,7 +185,7 @@
                                                           @bind-Value="CurrentObject!.SKU" For="@(() => CurrentObject!.SKU)" />
                                             <MudTooltip Text="A Stock-Keeping Unit (SKU) is a scannable bar code, most often seen printed on product labels in a retail store."
                                                         Placement="Placement.Bottom" Arrow="true" Style="width:200px; max-width:100px" ShowOnClick="true" ShowOnHover="false" ShowOnFocus="false">
-                                                <MudIcon Icon="material-symbols-rounded/info" Size="Size.Small" Color="Color.Primary" />
+                                                <MudIcon Icon="fa-duotone fa-light fa-circle-question" Size="Size.Small" Color="Color.Surface" Style="color: var(--tw-gray-400)" />
                                             </MudTooltip>
                                         </MudStack>
                                     </MudItem>
@@ -207,7 +207,7 @@
                                                           @bind-Value="CurrentObject!.EAN" For="@(() => CurrentObject!.EAN)" />
                                             <MudTooltip Text="European Article Number. Here we refer to EAN-13."
                                                         Placement="Placement.Bottom" Arrow="true" Style="width:200px; max-width:100px" ShowOnClick="true" ShowOnHover="false" ShowOnFocus="false">
-                                                <MudIcon Icon="material-symbols-rounded/info" Size="Size.Small" Color="Color.Primary" />
+                                                <MudIcon Icon="fa-duotone fa-light fa-circle-question" Size="Size.Small" Color="Color.Surface" Style="color: var(--tw-gray-400)" />
                                             </MudTooltip>
                                         </MudStack>
                                     </MudItem>
@@ -221,7 +221,7 @@
                                                           @bind-Value="CurrentObject!.ISBN" For="@(() => CurrentObject!.ISBN)" />
                                             <MudTooltip Text="International Standard Book Number is a numeric commercial book identifier that is intended to be unique. Can input ISBN-13 or ISBN-10 without the dash."
                                                         Placement="Placement.Bottom" Arrow="true" Style="width:200px; max-width:100px" ShowOnClick="true" ShowOnHover="false" ShowOnFocus="false">
-                                                <MudIcon Icon="material-symbols-rounded/info" Size="Size.Small" Color="Color.Primary" />
+                                                <MudIcon Icon="fa-duotone fa-light fa-circle-question" Size="Size.Small" Color="Color.Surface" Style="color: var(--tw-gray-400)" />
                                             </MudTooltip>
                                         </MudStack>
                                     </MudItem>
@@ -235,7 +235,7 @@
                                                           @bind-Value="CurrentObject!.UPC" For="@(() => CurrentObject!.UPC)" />
                                             <MudTooltip Text="Universal Product Code is a barcode symbology that is widely used worldwide for tracking trade items in stores. UPC consists of 12 digits that are uniquely assigned to each trade item."
                                                         Placement="Placement.Bottom" Arrow="true" Style="width:200px; max-width:100px" ShowOnClick="true" ShowOnHover="false" ShowOnFocus="false">
-                                                <MudIcon Icon="material-symbols-rounded/info" Size="Size.Small" Color="Color.Primary" />
+                                                <MudIcon Icon="fa-duotone fa-light fa-circle-question" Size="Size.Small" Color="Color.Surface" Style="color: var(--tw-gray-400)" />
                                             </MudTooltip>
                                         </MudStack>
                                     </MudItem>
@@ -269,7 +269,47 @@
                                                       Label="Short Name (Kh)" Placeholder="Short Name for receipt printing purpose due to limited character"
                                                       @bind-Value="CurrentObject!.ShortNameKh" For="@(() => CurrentObject!.ShortNameKh)" />
                                     </MudItem>
-                                    <MudItem xs="2">
+                                    <MudItem xs="3">
+                                        <MudSelect Clearable="true" FitContent="true" FullWidth="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                   Class="proui-mudform-input" PopoverClass="proui-mudselect-popover" InputClass="proui-mudselect-input" ListClass="proui-mudselect-list" OuterClass="proui-mudselect-outer"
+                                                   ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                                   AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Default"
+                                                   Label="Size Unit" Placeholder="Select a unit" T="string"
+                                                   Value="@CurrentObject!.DimensionUnitCode" For="(() => CurrentObject.DimensionUnitCode)" ValueChanged="OnDimensionUnitChanged">
+                                            @foreach (var uom in _dimensionUnitList)
+                                            {
+                                                <MudSelectItem T="string" Value="@uom.ObjectCode">@uom.NameWithSymbol</MudSelectItem>
+                                            }
+                                        </MudSelect>
+                                    </MudItem>
+                                    <MudItem xs="3">
+                                        <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                         Class="proui-mudform-input"
+                                                         ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                                         Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
+                                                         Label="Height" T="decimal?" Placeholder="Height"
+                                                         @bind-Value="CurrentObject!.DimensionHeight" For="(() => CurrentObject.DimensionHeight)"
+                                                         Step="0.1M" Format="#,##0.##" />
+                                    </MudItem>
+                                    <MudItem xs="3">
+                                        <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                         Class="proui-mudform-input"
+                                                         ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                                         Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
+                                                         Label="Length" Placeholder="Length" T="decimal?"
+                                                         @bind-Value="CurrentObject!.DimensionLength" For="(() => CurrentObject.DimensionLength)"
+                                                         Step="0.1M" Format="#,##0.##" />
+                                    </MudItem>
+                                    <MudItem xs="3">
+                                        <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                         Class="proui-mudform-input"
+                                                         ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                                         Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
+                                                         Label="Width" Placeholder="Width" T="decimal?"
+                                                         @bind-Value="CurrentObject!.DimensionWidth" For="(() => CurrentObject.DimensionWidth)"
+                                                         Step="0.1M" Format="#,##0.##" />
+                                    </MudItem>
+                                    <MudItem xs="3">
                                         <MudSelect Clearable="true" FitContent="true" FullWidth="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
                                                    Class="proui-mudform-input" PopoverClass="proui-mudselect-popover" InputClass="proui-mudselect-input" ListClass="proui-mudselect-list" OuterClass="proui-mudselect-outer"
                                                    ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
@@ -282,65 +322,30 @@
                                             }
                                         </MudSelect>
                                     </MudItem>
-                                    <MudItem xs="7">
-                                        <MudStack Row=true Spacing="2" Justify="Justify.FlexStart">
-                                            <MudSelect Clearable="true" FitContent="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                       Class="proui-mudform-input" PopoverClass="proui-mudselect-popover" InputClass="proui-mudselect-input" ListClass="proui-mudselect-list" OuterClass="proui-mudselect-outer"
-                                                       ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                       AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Default"
-                                                       Label="Size Unit" Placeholder="Select a unit" T="string"
-                                                       Value="@CurrentObject!.DimensionUnitCode" For="(() => CurrentObject.DimensionUnitCode)" ValueChanged="OnDimensionUnitChanged"
-                                                       Style="min-width:120px">
-                                                @foreach (var uom in _dimensionUnitList)
-                                                {
-                                                    <MudSelectItem T="string" Value="@uom.ObjectCode">@uom.NameWithSymbol</MudSelectItem>
-                                                }
-                                            </MudSelect>
-                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                             Class="proui-mudform-input"
-                                                             ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                             Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
-                                                             Label="Height" T="decimal?" Placeholder="Height"
-                                                             @bind-Value="CurrentObject!.DimensionHeight" For="(() => CurrentObject.DimensionHeight)"
-                                                             Step="0.1M" Format="#,##0.##" />
-                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                             Class="proui-mudform-input"
-                                                             ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                             Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
-                                                             Label="Length" Placeholder="Length" T="decimal?"
-                                                             @bind-Value="CurrentObject!.DimensionLength" For="(() => CurrentObject.DimensionLength)"
-                                                             Step="0.1M" Format="#,##0.##" />
-                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                             Class="proui-mudform-input"
-                                                             ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                             Adornment="Adornment.End" AdornmentText="@_dimensionUnitSymbol"
-                                                             Label="Width" Placeholder="Width" T="decimal?"
-                                                             @bind-Value="CurrentObject!.DimensionWidth" For="(() => CurrentObject.DimensionWidth)"
-                                                             Step="0.1M" Format="#,##0.##" />
-                                        </MudStack>
+                                    <MudItem xs="3">
+                                        <MudSelect Clearable="true" FitContent="true" FullWidth="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                    Class="proui-mudform-input" PopoverClass="proui-mudselect-popover" InputClass="proui-mudselect-input" ListClass="proui-mudselect-list" OuterClass="proui-mudselect-outer"
+                                                    ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                                    AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Default"
+                                                    Label="Weight Unit" T="string"
+                                                    Value="@CurrentObject!.WeightUnitCode" ValueChanged="OnWeightUnitChanged"
+                                                    For="(() => CurrentObject.WeightUnitCode)">
+                                            @foreach (var wt in _weightUnitList)
+                                            {
+                                                <MudSelectItem T="string" Value="@wt.ObjectCode">@wt.NameWithSymbol</MudSelectItem>
+                                            }
+                                        </MudSelect>
                                     </MudItem>
                                     <MudItem xs="3">
-                                        <MudStack Row=true Spacing="2" Justify="Justify.FlexStart">
-                                            <MudSelect Clearable="true" FitContent="true" FullWidth="true" Immediate="false" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                       Class="proui-mudform-input" PopoverClass="proui-mudselect-popover" InputClass="proui-mudselect-input" ListClass="proui-mudselect-list" OuterClass="proui-mudselect-outer"
-                                                       ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                       AdornmentIcon="fa-solid fa-angle-down" AdornmentColor="Color.Default"
-                                                       Label="Weight Unit" T="string"
-                                                       Value="@CurrentObject!.WeightUnitCode" ValueChanged="OnWeightUnitChanged"
-                                                       For="(() => CurrentObject.WeightUnitCode)">
-                                                @foreach (var wt in _weightUnitList)
-                                                {
-                                                    <MudSelectItem T="string" Value="@wt.ObjectCode">@wt.NameWithSymbol</MudSelectItem>
-                                                }
-                                            </MudSelect>
-                                            <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
-                                                             Class="proui-mudform-input"
-                                                             ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
-                                                             AdornmentText="@_weightUnitSymbol" Adornment="Adornment.End"
-                                                             Label="Weight" Placeholder="Weight" T="decimal?"
-                                                             @bind-Value="CurrentObject!.ItemWeight" For="(() => CurrentObject.ItemWeight)"
-                                                             Step="0.1M" Format="#,##0.##" />
-                                        </MudStack>
+                                        <MudNumericField Clearable="true" HideSpinButtons="true" FullWidth="true" Immediate="true" ReadOnly=@IsViewMode Required="false" ShrinkLabel="true" Variant="Variant.Text"
+                                                         Class="proui-mudform-input"
+                                                         ClearIcon="fa-solid fa-xmark" IconSize="Size.Small"
+                                                         AdornmentText="@_weightUnitSymbol" Adornment="Adornment.End"
+                                                         Label="Weight" Placeholder="Weight" T="decimal?"
+                                                         @bind-Value="CurrentObject!.ItemWeight" For="(() => CurrentObject.ItemWeight)"
+                                                         Step="0.1M" Format="#,##0.##" />
+                                    </MudItem>
+                                    <MudItem xs="3">
                                     </MudItem>
                                     <MudItem xs="6">
                                         <MudAutocomplete Clearable="true" CoerceText="true" CoerceValue="false" Readonly="@IsViewMode" Required="false" ShrinkLabel="true"

@@ -1,4 +1,4 @@
-﻿<MudNavMenu Class="pa-4" Color="Color.Inherit" Margin="Margin.Dense" Style="overflow-x:hidden; scrollbar-color: var(--tw-gray-300) transparent; scrollbar-width:auto;">
+﻿<MudNavMenu Class="pa-3" Color="Color.Inherit" Margin="Margin.Dense" Style="overflow-x:hidden; scrollbar-color: var(--tw-gray-300) transparent; scrollbar-width:auto;">
     @foreach (MoogMudNavItem navItem in _navMenuItems)
     {
         @if (!navItem.IsNavGroup)
@@ -9,18 +9,18 @@
         }
         else
         {
-            <MudNavGroup Class="proui-mudnavgroup-l1 mt-1" Expanded="@navItem.IsExpanded" Icon="@navItem.Icon" IconColor="@navItem.IconColor" Title="@navItem.NavLabel" >
+            <MudNavGroup Class="proui-mudnavgroup-l1 mt-4" Expanded="@navItem.IsExpanded" Icon="@navItem.Icon" IconColor="@navItem.IconColor" Title="@navItem.NavLabel" ExpandIcon="fa-light fa-circle-ellipsis-vertical">
                 @foreach (MoogMudNavItem navItemL2 in navItem.ChildNavItems)
                 {
                     if (!navItemL2.IsNavGroup)
                     {
-                        <MudNavLink Class="proui-mudnavlink-l2 mt-1" ActiveClass="proui-mudnavlink-l2-active" Href="@navItemL2.NavRoute" Match="@navItemL2.Match" IconColor="@navItemL2.IconColor" Icon="@navItemL2.Icon">
+                        <MudNavLink Class="proui-mudnavlink-l2 mt-1" ActiveClass="proui-mudnavlink-l2-active" Href="@navItemL2.NavRoute" Match="@navItemL2.Match" IconColor="@navItemL2.IconColor" Icon="@navItemL2.Icon" >
                             @navItemL2.NavLabel
                         </MudNavLink>
                     }
                     else
                     {
-                        <MudNavGroup Class="proui-mudnavgroup-l2 mt-1" Expanded="@navItem.IsExpanded" Icon="@navItem.Icon" IconColor="@navItem.IconColor" Title="@navItem.NavLabel" >
+                        <MudNavGroup Class="proui-mudnavgroup-l2 mt-1" Expanded="@navItemL2.IsExpanded" Icon="@navItemL2.Icon" IconColor="@navItemL2.IconColor" Title="@navItemL2.NavLabel" ExpandIcon="fa-slab-press-duo fa-regular fa-angle-down">
                             @foreach (MoogMudNavItem navItemL3 in navItemL2.ChildNavItems)
                             {
                                 if (!navItemL3.IsNavGroup)
@@ -76,7 +76,7 @@
                     ]},
                 ]
             },
-            new MoogMudNavItem { NavLabel="EVENT MANAGEMENT", IsNavGroup=true, IsExpanded=true,
+            new MoogMudNavItem { NavLabel="Event", IsNavGroup=true, IsExpanded=true,
                 ChildNavItems = [
                     new MoogMudNavItem { NavLabel="Event", NavRoute=$"{themeRoutePrefix}/ems/event", Icon="fa-duotone fa-light fa-game-board" },
                     new MoogMudNavItem { NavLabel="Event Type", NavRoute=$"{themeRoutePrefix}/ems/event-type", Icon="fa-duotone fa-light fa-calendar-day" },
@@ -98,7 +98,7 @@
                     },
                 ]
             },
-            new MoogMudNavItem { NavLabel="Healthcare Management", IsNavGroup=true, IsExpanded=true,
+            new MoogMudNavItem { NavLabel="Healthcare", IsNavGroup=true, IsExpanded=true,
                 ChildNavItems = [
                     new MoogMudNavItem { NavLabel="Patient", NavRoute=$"{themeRoutePrefix}/hms/patient", Icon="fa-duotone fa-light fa-hospital-user" },
                     new MoogMudNavItem { NavLabel="Doctor", NavRoute=$"{themeRoutePrefix}/hms/doctor", Icon="fa-duotone fa-light fa-user-md" },
@@ -115,7 +115,7 @@
                     },
                 ]
             },
-            new MoogMudNavItem { NavLabel="Pharmacy Management", IsNavGroup=true, IsExpanded=true,
+            new MoogMudNavItem { NavLabel="Pharmacy", IsNavGroup=true, IsExpanded=true,
                 ChildNavItems = [
                     new MoogMudNavItem { NavLabel="Medicine", NavRoute=$"{themeRoutePrefix}/pms/medicine", Icon="fa-duotone fa-light fa-pill" },
                     new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
@@ -125,7 +125,7 @@
                     },
                 ]
             },
-            new MoogMudNavItem { NavLabel="Human Resource Management", IsNavGroup=true, IsExpanded=true,
+            new MoogMudNavItem { NavLabel="Human Resource", IsNavGroup=true, IsExpanded=true,
                 ChildNavItems = [
                     new MoogMudNavItem { NavLabel="Employee", NavRoute=$"{themeRoutePrefix}/pms/medicine", Icon="fa-duotone fa-light fa-id-card-alt" },
                     // new MoogMudNavItem { NavLabel="Admin & Setting", Icon="fa-duotone fa-screwdriver-wrench", IsNavGroup=true, IsExpanded=false,
@@ -135,7 +135,7 @@
                     // },
                 ]
             },
-            new MoogMudNavItem { NavLabel="Retail Management", IsNavGroup=true, IsExpanded=true,
+            new MoogMudNavItem { NavLabel="Retail", IsNavGroup=true, IsExpanded=true,
                 ChildNavItems = [
                     new MoogMudNavItem { NavLabel="Item", NavRoute=$"{themeRoutePrefix}/rms/item", Icon="fa-duotone fa-light fa-list-tree" },
                     new MoogMudNavItem { NavLabel="Inventory (Check-In)", NavRoute=$"{themeRoutePrefix}/rms/inventory-check-in", Icon="fa-duotone fa-light fa-boxes" },
